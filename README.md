@@ -21,6 +21,7 @@ Desarrollador de software Jr. y estudiante de Ingeniería en Sistemas Computacio
 | `img/` | Capturas de las maquetas y la imagen para compartir el enlace (`og.jpg`). |
 | `maquetas/embio/` | Maqueta del CRM de EMBIO: inicio de sesión, escritorio, pedidos y app del repartidor. |
 | `maquetas/panel/` | Maqueta del panel corporativo. |
+| `hormoland/` | Vista previa navegable de la nueva tienda en línea de HormoLand: https://destructofer.github.io/hormoland/ |
 | `vendor/` | Leaflet 1.9.4 (licencia BSD-2) para el mapa real de la app del repartidor. |
 | `.nojekyll` | Le indica a GitHub Pages que publique los archivos tal cual. |
 

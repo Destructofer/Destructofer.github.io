@@ -120,7 +120,7 @@ p{margin:0}
 .acct b{font-size:calc(12 * var(--u))}
 @media (hover:hover){.acct:hover .av{transform:scale(1.06)}}
 .vsep{width:1px;height:calc(26 * var(--u));background:#D1D5DA;margin:0 calc(20 * var(--u)) 0 calc(22 * var(--u));flex:none}
-.cart-btn{display:flex;align-items:center;gap:calc(8 * var(--u));height:calc(37 * var(--u));padding:0 calc(8 * var(--u)) 0 calc(13 * var(--u));border-radius:999px;background:var(--sa-bg);text-decoration:none;
+.cart-btn{flex:none;display:flex;align-items:center;gap:calc(8 * var(--u));height:calc(37 * var(--u));padding:0 calc(8 * var(--u)) 0 calc(13 * var(--u));border-radius:999px;background:var(--sa-bg);text-decoration:none;
   font-weight:700;font-size:calc(13 * var(--u));transition:background-color .2s}
 .cart-btn .ic{width:calc(18 * var(--u));height:calc(18 * var(--u))}
 .cart-btn .lbl{margin-right:calc(10 * var(--u))}
@@ -2111,6 +2111,219 @@ details.fq[open]::details-content{block-size:auto}
   .gd-ph{align-items:flex-start}
 }
 
+/* ---------- favoritos, métodos de pago y compras programadas ---------- */
+/* encabezado: corazón con el número de favoritos */
+.fav-btn{position:relative;display:grid;place-items:center;width:calc(37 * var(--u));height:calc(37 * var(--u));min-width:40px;min-height:40px;margin-right:calc(10 * var(--u));border-radius:50%;background:var(--sa-bg2);color:var(--ink);text-decoration:none;flex:none;transition:background-color .2s}
+.fav-btn .ic{width:calc(19 * var(--u));height:calc(19 * var(--u));transition:fill .2s,stroke .2s}
+.fav-btn.has .ic{fill:#F79B6F;stroke:#E8703F}
+.fav-btn.on{box-shadow:inset 0 0 0 2px var(--tq-v)}
+.fbadge{position:absolute;top:-3px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#27303E;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
+@media (hover:hover){.fav-btn:hover{background:#FDDCCB}}
+
+/* producto: guardar y forma de compra */
+.pdp-fav{position:absolute;top:calc(14 * var(--u));right:calc(14 * var(--u));z-index:2;display:inline-flex;align-items:center;gap:calc(7 * var(--u));height:calc(34 * var(--u));min-height:40px;padding:0 calc(15 * var(--u)) 0 calc(12 * var(--u));border:0;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 6px 16px -8px rgba(38,50,62,.35);font-weight:700;font-size:max(14px,calc(12.5 * var(--u)));color:var(--ink);cursor:pointer;transition:transform .2s var(--spring)}
+.pdp-fav .ic{width:calc(18 * var(--u));height:calc(18 * var(--u));transition:fill .2s,stroke .2s}
+.pdp-fav.on .ic{fill:#F79B6F;stroke:#E8703F}
+.pdp-fav:active{transform:scale(.95)}
+.buyopt{align-self:stretch;margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:calc(8 * var(--u))}
+.buyopt legend{float:left;width:100%;padding:0}
+.bo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:calc(12 * var(--u));padding:calc(11 * var(--u)) calc(16 * var(--u)) calc(11 * var(--u)) calc(14 * var(--u));border:1.5px solid var(--line2);border-radius:calc(14 * var(--u));background:#fff;cursor:pointer;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.bo input{width:20px;height:20px;margin:0;accent-color:#0F9A89;cursor:pointer}
+.bo.on{border-color:var(--tq-v);background:#EDF9F7;box-shadow:inset 0 0 0 1px var(--tq-v)}
+.bo:has(input:focus-visible){outline:3px solid var(--tq-v);outline-offset:2px}
+.bo input:focus-visible{outline:0}
+.bo-t{display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.bo-t b{display:flex;flex-wrap:wrap;align-items:center;gap:calc(8 * var(--u));font-size:calc(14 * var(--u))}
+.bo-t small{font-size:calc(12 * var(--u));color:var(--ink2)}
+.bo-p{font:650 calc(20 * var(--u))/1 var(--disp);color:var(--ink)}
+.bo-tag{padding:calc(2 * var(--u)) calc(9 * var(--u));border-radius:999px;background:var(--sa);color:#2A221E;font-size:calc(11 * var(--u));font-weight:700;font-style:normal;line-height:1.4}
+.bo-more{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(10 * var(--u)) calc(22 * var(--u));align-items:start;padding:calc(12 * var(--u)) calc(16 * var(--u));border-radius:calc(14 * var(--u));background:var(--tq-bg)}
+.bo-every{display:flex;flex-direction:column;gap:calc(5 * var(--u));font-size:calc(12.5 * var(--u));font-weight:700}
+.bo-every .select{width:calc(128 * var(--u));height:calc(36 * var(--u));min-height:42px;font-weight:600}
+.bo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(5 * var(--u));font-size:calc(12.2 * var(--u));line-height:1.35;color:#3B414C}
+.bo-list li{display:flex;gap:calc(8 * var(--u));align-items:flex-start}
+.bo-list .ic{width:calc(15 * var(--u));height:calc(15 * var(--u));margin-top:2px;color:#0B8476;stroke-width:2.4}
+.bo-tease{align-self:stretch;display:flex;align-items:flex-start;gap:calc(10 * var(--u));padding:calc(10 * var(--u)) calc(14 * var(--u));border-radius:calc(14 * var(--u));background:var(--sa-bg2);font-size:calc(12.5 * var(--u));line-height:1.4;color:#3B414C}
+.bo-tease .ic{width:calc(18 * var(--u));height:calc(18 * var(--u));color:#C2581F;margin-top:1px}
+.bo-tease b{color:var(--ink)}
+
+/* carrito y pago: lo programado */
+.plan{position:relative;display:inline-flex;align-items:center;align-self:flex-start;margin-top:calc(6 * var(--u))}
+.plan .ic{position:absolute;left:13px;width:16px;height:16px;color:#5B6472;pointer-events:none}
+.plan.on .ic{color:#0B8476}
+.plan-sel{max-width:100%;height:calc(32 * var(--u));min-height:40px;padding:0 calc(10 * var(--u)) 0 37px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;font-size:max(14px,calc(12.5 * var(--u)));font-weight:600;color:var(--ink);cursor:pointer}
+.plan.on .plan-sel{border-color:var(--tq-v);background:#EDF9F7}
+.plan-sel:focus-visible{outline:3px solid var(--tq-v);outline-offset:2px}
+.sub-save{font-size:calc(12 * var(--u));font-weight:700;color:#0B6F66}
+.hlbox .sumrow .ic{width:calc(15 * var(--u));height:calc(15 * var(--u));color:#0B8476}
+.sub-sum{display:flex;align-items:flex-start;gap:10px;margin-top:12px}
+.sub-sum .ic{width:18px;height:18px;color:#0B8476;flex:none;margin-top:1px}
+.pay-manage{display:inline-flex;align-items:center;gap:8px;margin:calc(-2 * var(--u)) 0 calc(12 * var(--u))}
+.pay-manage .ic{width:16px;height:16px}
+.sub-note{display:flex;gap:calc(12 * var(--u));align-items:flex-start;padding:calc(12 * var(--u)) calc(14 * var(--u));margin-bottom:calc(10 * var(--u));border-radius:calc(14 * var(--u));background:var(--tq-bg)}
+.sub-ic{display:grid;place-items:center;width:calc(36 * var(--u));height:calc(36 * var(--u));border-radius:50%;background:#fff;color:#0B8476;flex:none}
+.sub-ic .ic{width:calc(19 * var(--u));height:calc(19 * var(--u))}
+.sub-note b{font-size:calc(13.5 * var(--u))}
+.sub-note p{margin-top:2px;font-size:calc(12.2 * var(--u));line-height:1.45;color:#3B414C}
+#subOk+*,.sub-note+.check{margin-bottom:calc(6 * var(--u))}
+.sub-tag{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:calc(11.5 * var(--u));font-weight:600;color:#0B6F66}
+.sub-tag .ic{width:13px;height:13px}
+
+/* favoritos: página propia */
+.fav-bar{display:flex;align-items:center;justify-content:space-between;gap:calc(16 * var(--u));margin-bottom:calc(16 * var(--u));padding:calc(12 * var(--u)) calc(14 * var(--u)) calc(12 * var(--u)) calc(18 * var(--u));border-radius:calc(18 * var(--u));background:var(--tq-bg)}
+.fav-bar p{display:flex;align-items:flex-start;gap:calc(10 * var(--u));font-size:calc(13 * var(--u));line-height:1.45;color:#3B414C;max-width:78ch}
+.fav-bar p .ic{width:calc(18 * var(--u));height:calc(18 * var(--u));color:#0B8476;margin-top:2px}
+.fav-bar b{color:var(--ink)}
+.fav-bar .btn{flex:none}
+.pc.gone>:not(.like){opacity:.45;transition:opacity .25s}
+
+/* mi cuenta: favoritos */
+.ac-fav{grid-template-columns:calc(72 * var(--u)) minmax(0,1fr) auto auto auto}
+.ac-fav .ac-rn a{text-decoration:none}
+@media (hover:hover){.ac-fav .ac-rn a:hover b{text-decoration:underline;text-decoration-color:var(--tq-v);text-decoration-thickness:2px;text-underline-offset:3px}}
+.ac-unfav{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#2D333D;cursor:pointer;transition:transform .2s var(--spring)}
+.ac-unfav .ic{width:22px;height:22px;stroke-width:1.7}
+.ac-unfav[aria-pressed=true] .ic{fill:#F79B6F;stroke:#F27E4F}
+.ac-unfav:active{transform:scale(.85)}
+.ac-fav.gone>:not(.ac-unfav){opacity:.45;transition:opacity .25s}
+.ac-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(8 * var(--u));padding:calc(26 * var(--u)) calc(20 * var(--u))}
+.ac-empty img{width:auto;height:calc(120 * var(--u))}
+.ac-empty p{max-width:46ch;font-size:calc(12.8 * var(--u));color:#3B414C}
+.ac-none{color:#5B6472;font-size:calc(12.4 * var(--u))}
+
+/* mi cuenta: métodos de pago */
+.ac-pays{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(12 * var(--u))}
+.ac-pay{display:grid;grid-template-columns:calc(176 * var(--u)) minmax(0,1fr) auto;gap:calc(20 * var(--u));align-items:center}
+.ac-pay.def{border-color:#9ADCD6;box-shadow:inset 0 0 0 1px #9ADCD6}
+.ac-payd{display:flex;flex-direction:column;gap:calc(10 * var(--u))}
+.ac-payd .ac-dh{flex-wrap:wrap;gap:calc(8 * var(--u)) calc(10 * var(--u))}
+.ac-payd .ac-dh .ac-chip{margin-left:0}
+.ac-paydl{display:grid;grid-template-columns:repeat(3,max-content);gap:calc(6 * var(--u)) calc(28 * var(--u));margin:0}
+.ac-paydl dt{font-size:calc(11 * var(--u));font-weight:600;color:#5B6472}
+.ac-paydl dd{margin:2px 0 0;font-size:calc(13.4 * var(--u));font-weight:600;color:#1C2130}
+.ac-payuse{display:flex;align-items:flex-start;gap:6px;font-size:calc(11.6 * var(--u));font-weight:600;color:#0B6F66}
+.ac-payuse.warn{color:#9A3E12}
+.ac-payuse .ic{width:14px;height:14px;margin-top:2px;flex:none}
+.ac-paya{display:flex;flex-direction:column;align-items:flex-end;gap:calc(10 * var(--u));font-size:calc(12 * var(--u));text-align:right}
+.cc{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.586;border-radius:calc(12 * var(--u));padding:calc(12 * var(--u)) calc(13 * var(--u));display:flex;flex-direction:column;justify-content:space-between;color:#1C2130;box-shadow:0 8px 18px -12px rgba(38,50,62,.45)}
+.cc-tq{background:radial-gradient(circle at 105% -5%,#A5E0DA 0,transparent 55%),linear-gradient(135deg,#E9F8F6,#C8ECE7)}
+.cc-sa{background:radial-gradient(circle at 105% -5%,#F8C6AA 0,transparent 55%),linear-gradient(135deg,#FFF2EA,#FCD8C4)}
+.cc::after{content:"";position:absolute;z-index:-1;right:-20%;bottom:-42%;width:72%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.38)}
+.cc-chip{display:block;width:calc(26 * var(--u));height:calc(19 * var(--u));border-radius:calc(4 * var(--u));background:linear-gradient(135deg,#F2D48A,#D6AA52);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cc-brand{position:absolute;top:calc(12 * var(--u));right:calc(13 * var(--u));font:700 calc(12.5 * var(--u))/1 var(--txt)}
+.cc-num{font-size:calc(14.5 * var(--u));font-weight:700;letter-spacing:.08em}
+.cc-ft{display:flex;justify-content:space-between;gap:8px;font-size:calc(10.5 * var(--u));font-weight:600;color:#3B414C}
+.cc-ft span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-pays .ac-adddir{flex-direction:row;flex-wrap:wrap;column-gap:calc(10 * var(--u));min-height:calc(76 * var(--u));padding:calc(12 * var(--u)) calc(16 * var(--u))}
+.ac-pays .ac-adddir span{flex-basis:100%;max-width:none}
+.ac-adddir span{max-width:30ch;font-size:calc(11.6 * var(--u));line-height:1.35;color:#5B6472;text-align:center}
+.ac-proto{display:flex;align-items:flex-start;gap:8px;padding:calc(8 * var(--u)) calc(12 * var(--u));border-radius:calc(10 * var(--u));background:#FFF4E5;font-size:calc(12.2 * var(--u));line-height:1.4;color:#6B3A0A}
+.ac-proto .ic{width:16px;height:16px;margin-top:2px;color:#B45309;flex:none}
+.cc-in{position:relative;display:block}
+.cc-in .input{padding-right:calc(140 * var(--u))}
+.cc-tag{position:absolute;right:calc(14 * var(--u));top:50%;transform:translateY(-50%);font-size:calc(12.5 * var(--u));font-weight:700;color:#0B6F66;pointer-events:none}
+.cc-tag:empty{display:none}
+.ac-secure{display:flex;gap:calc(14 * var(--u));align-items:flex-start;background:#F7FBFB}
+.ac-secure ul{margin:calc(8 * var(--u)) 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:calc(4 * var(--u));font-size:calc(12.4 * var(--u));line-height:1.45;color:#3B414C}
+
+/* mi cuenta: compras programadas */
+.ac-head .ac-subart{width:calc(92 * var(--u));margin:calc(-6 * var(--u)) calc(18 * var(--u)) calc(-6 * var(--u)) 0}
+.ac-how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12 * var(--u))}
+.ac-how li{display:flex;gap:calc(10 * var(--u));align-items:flex-start;padding:calc(12 * var(--u)) calc(14 * var(--u));border-radius:calc(14 * var(--u));background:#F3FAF9;font-size:calc(12 * var(--u));line-height:1.4;color:#3B414C}
+.ac-how li>.ic{width:calc(20 * var(--u));height:calc(20 * var(--u));color:#0B8476;margin-top:1px}
+.ac-how b{display:block;font-size:calc(13 * var(--u));color:#1C2130}
+.ac-sub{display:flex;flex-direction:column;gap:calc(14 * var(--u))}
+.ac-sub.off{background:#FBFCFC}
+.ac-subh{display:flex;align-items:center;gap:calc(14 * var(--u))}
+.ac-subt{flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.3}
+.ac-subt>span{font-size:calc(12.4 * var(--u));color:#3B414C}
+.ac-subt b{color:#1C2130}
+.ac-sub .ac-h3:focus{outline:0}
+.ac-sub.off .ac-rimg{opacity:.55;filter:grayscale(1)}
+.ac-subbody{display:grid;grid-template-columns:calc(232 * var(--u)) minmax(0,1fr);gap:calc(16 * var(--u));align-items:stretch}
+.ac-subnext{display:flex;gap:calc(10 * var(--u));align-items:flex-start;padding:calc(12 * var(--u)) calc(14 * var(--u));border-radius:calc(12 * var(--u));background:#EAF7F6}
+.ac-sub.off .ac-subnext{background:#F1F3F5}
+.ac-subnext>.ic{width:calc(22 * var(--u));height:calc(22 * var(--u));color:#0B8476;margin-top:2px}
+.ac-sub.off .ac-subnext>.ic{color:#5B6472}
+.ac-subnext span{display:flex;flex-direction:column;gap:3px;line-height:1.3}
+.ac-subnext small{font-size:calc(11.4 * var(--u));color:#3B414C}
+.ac-subnext b{font:700 calc(16.5 * var(--u))/1.2 var(--disp);color:#1C2130}
+.ac-subg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:calc(10 * var(--u)) calc(14 * var(--u))}
+.ac-subg .field{gap:calc(4 * var(--u))}
+.ac-subg .field label{font-size:calc(11.8 * var(--u))}
+.ac-subg .select{height:calc(36 * var(--u));min-height:42px;font-size:max(15px,calc(12.6 * var(--u)))}
+.ac-subrx{display:flex;flex-wrap:wrap;align-items:center;gap:calc(8 * var(--u)) calc(12 * var(--u));margin:0;padding:calc(10 * var(--u)) calc(12 * var(--u));border-radius:calc(12 * var(--u));background:#F4F7F8;font-size:calc(12.4 * var(--u));color:#262C38}
+.ac-subrx>.ic{width:calc(16 * var(--u));height:calc(16 * var(--u));flex:none}
+.ac-subrx>span{flex:1 1 260px}
+.ac-subrx.ok{background:#E8F7EE}.ac-subrx.ok>.ic{color:#13703C}
+.ac-subrx.warn{background:#FFF1E8}.ac-subrx.warn>.ic{color:#B23A12}
+.ac-suba{display:flex;flex-wrap:wrap;align-items:center;gap:calc(10 * var(--u)) calc(16 * var(--u))}
+.ac-suba .ac-del{margin-left:auto;font-size:calc(12.4 * var(--u))}
+.ac-addsub{flex-direction:row;min-height:calc(76 * var(--u))}
+.ac-subtip{display:flex;align-items:center;gap:calc(14 * var(--u));padding:calc(14 * var(--u)) calc(18 * var(--u));border-radius:calc(15 * var(--u));background:#EAF7F6}
+.ac-subtip p{flex:1;font-size:calc(12.6 * var(--u));line-height:1.45;color:#3B414C}
+.ac-subtip b{color:#1C2130}
+.ac-subtip .ac-di{background:#fff}
+.ac-rprog{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:calc(11.8 * var(--u))}
+.ac-rprog .ic{width:15px;height:15px;color:#0B8476}
+.ac-subdlg{max-width:min(520px,calc(100vw - 32px))}
+.ac-subdlg form{display:flex;flex-direction:column;gap:14px}
+.ac-subdlg .ac-subsum{margin:0;padding:10px 12px;border-radius:12px;background:#EAF7F6;font-size:14.5px;line-height:1.45;color:#262C38}
+
+@media (max-width:999px){
+  .ac-subbody{grid-template-columns:minmax(0,1fr)}
+  .ac-pay{grid-template-columns:calc(150 * var(--u)) minmax(0,1fr)}
+  .ac-paya{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:calc(8 * var(--u)) calc(18 * var(--u))}
+}
+@media (max-width:760px){
+  .fav-btn{display:none}
+  .mnav{grid-template-columns:repeat(5,1fr)}
+  .mnav .fbadge{top:2px;right:auto;left:calc(50% + 6px)}
+  #mnavFav.has .ic{fill:#F79B6F;stroke:#E8703F}
+  .pdp-fav{top:12px;right:12px}
+  .bo{padding:12px 14px 12px 12px;gap:10px}
+  .bo-more{grid-template-columns:minmax(0,1fr)}
+  .bo-every .select{width:100%}
+  .fav-bar{flex-direction:column;align-items:stretch;padding:14px}
+  /* en celular los favoritos son una lista, no un carrusel */
+  .fav-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;overflow:visible;padding:0;margin:0}
+  .fav-grid .pc{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:12px;padding:12px 12px 12px 10px;align-items:start}
+  .fav-grid .pc-img{grid-column:1;grid-row:1/span 6;height:104px;margin:0;align-self:center}
+  .fav-grid .pc-badge,.fav-grid .pc-lab,.fav-grid .pc-name,.fav-grid .pc-su,.fav-grid .pc-pr,.fav-grid .pc-save{grid-column:2}
+  .fav-grid .pc-badge{margin-bottom:4px;margin-right:34px;justify-self:start}
+  .fav-grid .pc-save{justify-self:start}
+  .fav-grid .pc-su{margin-bottom:6px}
+  .fav-grid .pc-pr{margin-top:0;flex-wrap:wrap;row-gap:4px}
+  .fav-grid .pc-add{grid-column:1/-1;font-size:15.5px;height:44px}
+  .fav-grid .like{right:6px;top:6px}
+  .ac-pays,.ac-how,.ac-subg{grid-template-columns:minmax(0,1fr)}
+  .ac-pay{grid-template-columns:minmax(0,1fr)}
+  .ac-pay .cc{max-width:250px}
+  .ac-paya{grid-column:auto}
+  .ac-paydl{grid-template-columns:repeat(2,max-content)}
+  .ac-fav{grid-template-columns:64px minmax(0,1fr) auto}
+  .ac-fav .ac-add{grid-column:1/3}
+  .ac-fav .ac-unfav{grid-column:3;justify-self:end}
+  .ac-subh{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 12px}
+  .ac-subh .ac-chip{grid-column:1/-1;grid-row:1;justify-self:start}
+  .ac-subh .ac-rimg{width:64px;height:46px}
+  .ac-subtip{flex-direction:column;align-items:flex-start}
+  .ac-suba>.btn{flex:1 1 auto}
+  .ac-suba .ac-del{margin-left:0}
+  .cc-in .input{padding-right:130px}
+  .ac-head .ac-subart{display:none}
+}
+/* con el corazón en el encabezado, en pantallas medianas se ajustan los márgenes para que el buscador conserve su texto */
+@media (min-width:1000px) and (max-width:1180px){
+  .search{margin-left:calc(20 * var(--u))}
+  .vsep{margin:0 calc(12 * var(--u)) 0 calc(14 * var(--u))}
+  .acct-w{padding-left:calc(12 * var(--u))}
+  .cart-btn .lbl{display:none}
+}
+/* mi cuenta: diez secciones; las etiquetas largas caben en una línea también en negritas */
+@media (min-width:1000px){.ac-nav a{gap:calc(14 * var(--u))}}
+.ac-nav a span{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -2122,6 +2335,7 @@ details.fq[open]::details-content{block-size:auto}
     <form class="search" id="hsearch" role="search"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg><input id="hq" type="search" placeholder="Busca tu medicamento, sustancia o laboratorio" aria-label="Buscar en el catálogo" autocomplete="off"><button type="submit" aria-label="Buscar"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg></button></form>
     <div class="acct-w" id="acctW"><a class="acct" id="acct" href="#registro"></a><button class="acct-more" id="acctMore" type="button" hidden aria-expanded="false" aria-controls="acctMenu"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg><span class="sr">Menú de mi cuenta</span></button><nav class="acct-menu" id="acctMenu" aria-label="Mi cuenta" hidden></nav></div>
     <span class="vsep" aria-hidden="true"></span>
+    <a class="fav-btn" id="favBtn" href="#favoritos" aria-label="Favoritos"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg><span class="fbadge" aria-hidden="true" hidden>0</span></a>
     <a class="cart-btn" id="cartBtn" href="#carrito" aria-label="Carrito"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.2L20 7H7"></path><circle cx="9.5" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg><span class="lbl">Carrito</span><span class="badge">3</span></a>
   </div>
   <nav class="nav" aria-label="Secciones"><div class="wrap"><a href="#catalogo" data-filter="todos">Catálogo</a><a href="#catalogo" data-filter="gh">Hormona de crecimiento</a><a href="#catalogo" data-filter="fe">Fertilidad</a><a href="#catalogo" data-filter="an">Análogos</a><a href="#guias" data-v>Guías</a><a href="#nosotros" data-v>Nosotros</a><a href="#ayuda" data-v>Ayuda</a><a class="track" href="#seguimiento" data-v><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.4 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2.3"></circle></svg>Seguir mi pedido</a></div></nav>
@@ -2138,11 +2352,11 @@ details.fq[open]::details-content{block-size:auto}
   <div class="ftr-legal"><div class="wrap"><span>Los medicamentos de este sitio requieren receta médica. La licencia sanitaria y el responsable sanitario se publican aquí al lanzar el sitio.</span><span>WhatsApp 56 2131 4564, contacto@hormoland.com.mx. © 2026 HormoLand</span></div></div>
 </footer>
 <div class="helper" id="helper"><div class="hb">¿Dudas con tu receta? Te responde una persona por WhatsApp.<a class="btn btn-sm" href="#ayuda">Escribir</a><button class="x" type="button">Cerrar</button></div><img src="assets/p_tro_hola.webp" width="176" height="440" alt="Tropin te saluda" loading="lazy"></div>
-<nav class="mnav" aria-label="Navegación rápida"><a href="#inicio"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"></path></svg>Inicio</a><a href="#catalogo" data-filter="todos"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>Catálogo</a><a href="#carrito" id="mnavCart"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.2L20 7H7"></path><circle cx="9.5" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>Carrito<span class="badge">3</span></a><a href="#mi-cuenta"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"></path></svg>Cuenta</a></nav>
+<nav class="mnav" aria-label="Navegación rápida"><a href="#inicio"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"></path></svg>Inicio</a><a href="#catalogo" data-filter="todos"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>Catálogo</a><a href="#favoritos" id="mnavFav"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>Favoritos<span class="fbadge" aria-hidden="true" hidden>0</span></a><a href="#carrito" id="mnavCart"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.2L20 7H7"></path><circle cx="9.5" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>Carrito<span class="badge">3</span></a><a href="#mi-cuenta"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"></path></svg>Cuenta</a></nav>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>window.__PR__=[{"s":"cetrotide-0-25-mg","n":"Cetrotide 0.25 mg","l":"Merck","g":"fe","su":"cetrorelix","v":"subcutánea","r":2350,"h":2090,"b":false},{"s":"crinone","n":"Crinone","l":"Merck","g":"fe","su":"progesterona","v":"vaginal","r":2780,"h":2450,"b":false},{"s":"genotropin-go-quick-12-mg","n":"Genotropin Go Quick 12 mg","l":"Pfizer","g":"gh","su":"somatropina","v":"subcutánea","r":9850,"h":8690,"b":true},{"s":"gonal-f-300-ui","n":"Gonal-f 300 UI","l":"Merck","g":"fe","su":"folitropina alfa","v":"subcutánea","r":6480,"h":5690,"b":true},{"s":"gonal-f-450-ui","n":"Gonal-f 450 UI","l":"Merck","g":"fe","su":"folitropina alfa","v":"subcutánea","r":9520,"h":8390,"b":false},{"s":"gonal-f-900-ui","n":"Gonal-f 900 UI","l":"Merck","g":"fe","su":"folitropina alfa","v":"subcutánea","r":18760,"h":16490,"b":false},{"s":"lectrum-11-25-mg","n":"Lectrum 11.25 mg","l":"Eriomex","g":"an","su":"leuprorelina","v":"intramuscular","r":8940,"h":7890,"b":false},{"s":"lectrum-3-75-mg","n":"Lectrum 3.75 mg","l":"Eriomex","g":"an","su":"leuprorelina","v":"intramuscular","r":3260,"h":2890,"b":false},{"s":"letrozol-2-5-mg","n":"Letrozol 2.5 mg","l":"Accord","g":"fe","su":"letrozol","v":"oral","r":980,"h":860,"b":false},{"s":"lorelin-11-25-mg","n":"Lorelin 11.25 mg","l":"Cryopharma","g":"an","su":"leuprorelina","v":"intramuscular","r":7650,"h":6790,"b":false},{"s":"lorelin-3-75-mg","n":"Lorelin 3.75 mg","l":"Cryopharma","g":"an","su":"leuprorelina","v":"intramuscular","r":2840,"h":2490,"b":false},{"s":"ngenla-24-mg","n":"Ngenla 24 mg","l":"Pfizer","g":"gh","su":"somatrogón","v":"subcutánea","r":21900,"h":19450,"b":true},{"s":"ngenla-60-mg","n":"Ngenla 60 mg","l":"Pfizer","g":"gh","su":"somatrogón","v":"subcutánea","r":52800,"h":46900,"b":false},{"s":"omnitrope-10-mg","n":"Omnitrope 10 mg","l":"Sandoz","g":"gh","su":"somatropina","v":"subcutánea","r":7420,"h":6590,"b":false},{"s":"omnitrope-15-mg","n":"Omnitrope 15 mg","l":"Sandoz","g":"gh","su":"somatropina","v":"subcutánea","r":10980,"h":9750,"b":false},{"s":"ovidrel-f-pen-250mcg","n":"Ovidrel 250 mcg","l":"Merck","g":"fe","su":"coriogonadotropina alfa","v":"subcutánea","r":1960,"h":1740,"b":false},{"s":"pergoveris-150-75-ui","n":"Pergoveris 150/75 UI","l":"Merck","g":"fe","su":"folitropina alfa y lutropina alfa","v":"subcutánea","r":4380,"h":3890,"b":false},{"s":"pergoveris-300-150-ui","n":"Pergoveris 300/150 UI","l":"Merck","g":"fe","su":"folitropina alfa y lutropina alfa","v":"subcutánea","r":8560,"h":7590,"b":false},{"s":"pergoveris-450-225-ui","n":"Pergoveris 450/225 UI","l":"Merck","g":"fe","su":"folitropina alfa y lutropina alfa","v":"subcutánea","r":12690,"h":11250,"b":false},{"s":"pergoveris-900-450-ui","n":"Pergoveris 900/450 UI","l":"Merck","g":"fe","su":"folitropina alfa y lutropina alfa","v":"subcutánea","r":24980,"h":22190,"b":false},{"s":"saizen-12-mg","n":"Saizen 12 mg","l":"Merck","g":"gh","su":"somatropina","v":"subcutánea","r":10380,"h":9190,"b":false},{"s":"saizen-20-mg","n":"Saizen 20 mg","l":"Merck","g":"gh","su":"somatropina","v":"subcutánea","r":16950,"h":14990,"b":false},{"s":"saizen-6-mg","n":"Saizen 6 mg","l":"Merck","g":"gh","su":"somatropina","v":"subcutánea","r":5290,"h":4690,"b":false}];
-window.__IC__={"search":"<circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\"M20 20l-3.6-3.6\"></path>","cart":"<path d=\"M3 4h2.5l2.2 10.5h10.2L20 7H7\"></path><circle cx=\"9.5\" cy=\"19\" r=\"1.5\"></circle><circle cx=\"17\" cy=\"19\" r=\"1.5\"></circle>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"></circle><path d=\"M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5\"></path>","chat":"<path d=\"M4 5.5h16v10.5H9.5L5 20v-4H4z\"></path>","snow":"<path d=\"M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25L3.8 16.75\"></path><path d=\"M9.6 4.3L12 6.6l2.4-2.3M9.6 19.7l2.4-2.3 2.4 2.3M4.5 10.6l3.2-.8-.8-3.2M19.5 13.4l-3.2.8.8 3.2M17.1 6.6l-.8 3.2 3.2.8M6.9 17.4l.8-3.2-3.2-.8\"></path>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"></path>","upload":"<path d=\"M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14\"></path>","truck":"<path d=\"M3 6.5h10.5v9H3zM13.5 10h4l3 3v2.5h-7\"></path><circle cx=\"7.5\" cy=\"17.5\" r=\"1.8\"></circle><circle cx=\"17\" cy=\"17.5\" r=\"1.8\"></circle>","pin":"<path d=\"M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.4 12 21 12 21z\"></path><circle cx=\"12\" cy=\"10.5\" r=\"2.3\"></circle>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5V12l3 2\"></path>","doc":"<path d=\"M7 3.5h7l4 4V20.5H7z\"></path><path d=\"M14 3.5v4h4M9.5 12h6M9.5 15.5h6\"></path>","shield":"<path d=\"M12 3.5l7 2.5v5.5c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z\"></path><path d=\"M9 12l2.2 2.2L15.2 10\"></path>","plus":"<path d=\"M12 5.5v13M5.5 12h13\"></path>","minus":"<path d=\"M5.5 12h13\"></path>","phone":"<path d=\"M6 3.5h3l1.5 4.5-2 1.5a12 12 0 006 6l1.5-2 4.5 1.5v3c0 1-1 2-2 2C10.5 20 4 13.5 4 5.5c0-1 1-2 2-2z\"></path>","steth":"<path d=\"M6 3.5v6a4 4 0 008 0v-6M10 13.5v2a4.5 4.5 0 009 0v-1.5\"></path><circle cx=\"19\" cy=\"12\" r=\"2\"></circle>","card":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2.5\"></rect><path d=\"M3 10h18\"></path>","repeat":"<path d=\"M4.5 11a7.5 7.5 0 0113-4.5L19.5 9M19.5 4.5V9H15M19.5 13a7.5 7.5 0 01-13 4.5L4.5 15M4.5 19.5V15H9\"></path>","users":"<circle cx=\"9\" cy=\"8.5\" r=\"3.5\"></circle><path d=\"M2.5 19.5c1-3.2 3.4-5 6.5-5s5.5 1.8 6.5 5M16 5.5a3.5 3.5 0 010 6.5M18.5 15c1.6.8 2.6 2.3 3 4.5\"></path>","mail":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2\"></rect><path d=\"M3.5 7l8.5 6.5L20.5 7\"></path>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"></rect><path d=\"M8 10.5V8a4 4 0 018 0v2.5\"></path>","tag":"<path d=\"M3.5 12.5V4.5h8l9 9-8 8z\"></path><circle cx=\"8\" cy=\"9\" r=\"1.4\"></circle>","home":"<path d=\"M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z\"></path>","bell":"<path d=\"M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z\"></path><path d=\"M10 20.5a2 2 0 004 0\"></path>","book":"<path d=\"M4 5.5c2.7-1.2 5.3-1.2 8 0v14c-2.7-1.2-5.3-1.2-8 0z\"></path><path d=\"M12 5.5c2.7-1.2 5.3-1.2 8 0v14c-2.7-1.2-5.3-1.2-8 0z\"></path>","logout":"<path d=\"M14 4.5h4.5v15H14\"></path><path d=\"M10 8l-4 4 4 4M6 12h9\"></path>","gift":"<rect x=\"3.5\" y=\"8.5\" width=\"17\" height=\"4\" rx=\"1\"></rect><path d=\"M5 12.5v8h14v-8M12 8.5v12\"></path><path d=\"M12 8.5c-1.5-3.5-5.5-4-5.5-1.5S10 8.5 12 8.5zM12 8.5c1.5-3.5 5.5-4 5.5-1.5S14 8.5 12 8.5z\"></path>","down":"<path d=\"M6 9l6 6 6-6\"></path>","heart":"<path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"></path>","chev":"<path d=\"M9 6l6 6-6 6\"></path>","chev-l":"<path d=\"M15 6l-6 6 6 6\"></path>","arrow":"<path d=\"M4 12h15M13.5 6.5L19 12l-5.5 5.5\"></path>","doc-check":"<path d=\"M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4.5\"></path><path d=\"M13.5 3L19 8.5V12\"></path><path d=\"M13.5 3v5.5H19\"></path><path d=\"M8.5 12.5h6M8.5 16h3\"></path><circle cx=\"17.5\" cy=\"17.5\" r=\"4\"></circle><path d=\"M15.8 17.6l1.2 1.2 2.3-2.4\"></path>","g-todas":"<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"></rect>","g-frio":"<path d=\"M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M21 14l-4 1 1 4M3 14l4 1-1 4M21 10l-4-1 1-4\"></path>","g-receta":"<path d=\"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 15h6M9 18h4\"></path>","g-precio":"<path d=\"M3 12 12 3h8v8l-9 10z\"></path><circle cx=\"16.5\" cy=\"6.5\" r=\"1\"></circle>","g-caja":"<path d=\"m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5\"></path>","g-preg":"<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9 8a3 3 0 1 1 5 2.3c-1.5 1-2 1.7-2 3.7M12 17h.01\"></path>","g-orden":"<path d=\"M8 3v18M4 7l4-4 4 4M16 21V3M12 17l4 4 4-4\"></path>","g-lectura":"<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path>","g-verif":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"18\" rx=\"2\"></rect><rect x=\"9\" y=\"2\" width=\"6\" height=\"4\" rx=\"1\"></rect><path d=\"m8 13 3 3 5-6\"></path>","g-casa":"<path d=\"m2 11 10-9 10 9M5 10v11h5v-7h4v7h5V10\"></path>","g-star":"<path d=\"m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z\"></path>","g-flecha":"<path d=\"m9 6 6 6-6 6\"></path>","thumb-up":"<path d=\"M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7\"></path>","thumb-down":"<path d=\"M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8a2 2 0 0 1 2-1.7H17\"></path>","link":"<path d=\"M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1\"></path><path d=\"M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1\"></path>","warn":"<path d=\"M12 3 2 20h20z\"></path><path d=\"M12 10v4M12 17h.01\"></path>","bulb":"<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z\"></path>","star-o":"<path d=\"m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z\"></path>","headset":"<path d=\"M4 14v-3a8 8 0 0 1 16 0v3M4 12H3v5h4v-5zM20 12h1v5h-4v-5zM20 17c0 3-3 4-6 4\"></path>","sparkle":"<path d=\"M12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5Z\"></path>","regalo":"<rect x=\"4\" y=\"10\" width=\"16\" height=\"11\" rx=\"1\"></rect><path d=\"M3 7h18v4H3zM12 7v14M12 7c-9 0-5-9 0 0 5-9 9 0 0 0\"></path>","shield-ok":"<path d=\"M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6\"></path>","lock2":"<rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\"></rect><path d=\"M8 10V7a4 4 0 1 1 8 0v3\"></path>","eye":"<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>","eye-off":"<path d=\"M3 3l18 18\"></path><path d=\"M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6\"></path><path d=\"M9.9 9.9a3 3 0 0 0 4.2 4.2\"></path>","wa":"<path d=\"M3.6 20.4l1.2-4A8.6 8.6 0 1 1 8 19.3z\"></path><path d=\"M9.3 8.4c.4-.4.9-.3 1.1.1l.7 1.4c.1.3 0 .6-.2.8l-.4.4a5 5 0 0 0 2.6 2.6l.4-.4c.2-.2.5-.3.8-.2l1.4.7c.4.2.5.7.1 1.1l-.5.5c-.6.6-1.6.7-2.4.3a8.3 8.3 0 0 1-4.1-4.1c-.4-.8-.3-1.8.3-2.4z\"></path>","download":"<path d=\"M12 4v11M7 10.5l5 5 5-5M5 20h14\"></path>","edit":"<path d=\"M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z\"></path><path d=\"M13.5 6.5l4 4\"></path>","x":"<path d=\"M6 6l12 12M18 6L6 18\"></path>","home2":"<path d=\"m3 10 9-7 9 7v10h-6v-6H9v6H3z\"></path>","card2":"<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"></rect><path d=\"M2 10h20M6 15h4\"></path>","doc2":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"></rect><path d=\"M8 8h8M8 12h8m-8 4 2 2 5-5\"></path>","bell2":"<path d=\"M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4\"></path>","photo":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"2.5\"></rect><circle cx=\"9\" cy=\"10\" r=\"1.7\"></circle><path d=\"M20.5 15.5l-4.8-4.6-8.2 8.1\"></path>","calendar":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"></rect><path d=\"M3.5 9.5h17M8 3v4M16 3v4\"></path><path d=\"M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 16.5h.01M12 16.5h.01M16.5 16.5h.01\" stroke-width=\"2.6\"></path>","shield-check":"<path d=\"M12 3l7.5 3v5.5c0 4.7-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.8-7.5-9.5V6z\"></path><path d=\"M8.6 12.2l2.4 2.4 4.6-4.8\"></path>","user-plus":"<circle cx=\"10\" cy=\"8\" r=\"4\"></circle><path d=\"M3 20.5c.8-3.6 3.6-5.5 7-5.5 1.6 0 3 .4 4.2 1.2\"></path><path d=\"M18.5 14v6M15.5 17h6\"></path>","box-snow":"<path d=\"M12 2.8l8.5 4.6v9.2L12 21.2l-8.5-4.6V7.4z\"></path><path d=\"M3.8 7.6L12 12l8.2-4.4M12 12v9\"></path><path d=\"M7.4 12.4v4M5.6 13.4l3.6 2M9.2 13.4l-3.6 2\"></path>","heart-pulse":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z\"></path><path d=\"M3.5 12.5h4l1.5-2.5 2.2 5 1.8-3.2h7.5\"></path>","instagram":"<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><circle cx=\"17.2\" cy=\"6.8\" r=\".7\" fill=\"currentColor\"></circle>","youtube":"<rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"4\"></rect><path d=\"M10 9.2v5.6l4.8-2.8z\"></path>","linkedin":"<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\"></rect><path d=\"M8 10.5v6M8 7.6v.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5\"></path>"};
+window.__IC__={"search":"<circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\"M20 20l-3.6-3.6\"></path>","cart":"<path d=\"M3 4h2.5l2.2 10.5h10.2L20 7H7\"></path><circle cx=\"9.5\" cy=\"19\" r=\"1.5\"></circle><circle cx=\"17\" cy=\"19\" r=\"1.5\"></circle>","user":"<circle cx=\"12\" cy=\"8\" r=\"4\"></circle><path d=\"M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5\"></path>","chat":"<path d=\"M4 5.5h16v10.5H9.5L5 20v-4H4z\"></path>","snow":"<path d=\"M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25L3.8 16.75\"></path><path d=\"M9.6 4.3L12 6.6l2.4-2.3M9.6 19.7l2.4-2.3 2.4 2.3M4.5 10.6l3.2-.8-.8-3.2M19.5 13.4l-3.2.8.8 3.2M17.1 6.6l-.8 3.2 3.2.8M6.9 17.4l.8-3.2-3.2-.8\"></path>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"></path>","upload":"<path d=\"M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14\"></path>","truck":"<path d=\"M3 6.5h10.5v9H3zM13.5 10h4l3 3v2.5h-7\"></path><circle cx=\"7.5\" cy=\"17.5\" r=\"1.8\"></circle><circle cx=\"17\" cy=\"17.5\" r=\"1.8\"></circle>","pin":"<path d=\"M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.4 12 21 12 21z\"></path><circle cx=\"12\" cy=\"10.5\" r=\"2.3\"></circle>","clock":"<circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><path d=\"M12 7.5V12l3 2\"></path>","doc":"<path d=\"M7 3.5h7l4 4V20.5H7z\"></path><path d=\"M14 3.5v4h4M9.5 12h6M9.5 15.5h6\"></path>","shield":"<path d=\"M12 3.5l7 2.5v5.5c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z\"></path><path d=\"M9 12l2.2 2.2L15.2 10\"></path>","plus":"<path d=\"M12 5.5v13M5.5 12h13\"></path>","minus":"<path d=\"M5.5 12h13\"></path>","phone":"<path d=\"M6 3.5h3l1.5 4.5-2 1.5a12 12 0 006 6l1.5-2 4.5 1.5v3c0 1-1 2-2 2C10.5 20 4 13.5 4 5.5c0-1 1-2 2-2z\"></path>","steth":"<path d=\"M6 3.5v6a4 4 0 008 0v-6M10 13.5v2a4.5 4.5 0 009 0v-1.5\"></path><circle cx=\"19\" cy=\"12\" r=\"2\"></circle>","card":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2.5\"></rect><path d=\"M3 10h18\"></path>","repeat":"<path d=\"M4.5 11a7.5 7.5 0 0113-4.5L19.5 9M19.5 4.5V9H15M19.5 13a7.5 7.5 0 01-13 4.5L4.5 15M4.5 19.5V15H9\"></path>","users":"<circle cx=\"9\" cy=\"8.5\" r=\"3.5\"></circle><path d=\"M2.5 19.5c1-3.2 3.4-5 6.5-5s5.5 1.8 6.5 5M16 5.5a3.5 3.5 0 010 6.5M18.5 15c1.6.8 2.6 2.3 3 4.5\"></path>","mail":"<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2\"></rect><path d=\"M3.5 7l8.5 6.5L20.5 7\"></path>","lock":"<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"></rect><path d=\"M8 10.5V8a4 4 0 018 0v2.5\"></path>","tag":"<path d=\"M3.5 12.5V4.5h8l9 9-8 8z\"></path><circle cx=\"8\" cy=\"9\" r=\"1.4\"></circle>","home":"<path d=\"M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z\"></path>","bell":"<path d=\"M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z\"></path><path d=\"M10 20.5a2 2 0 004 0\"></path>","book":"<path d=\"M4 5.5c2.7-1.2 5.3-1.2 8 0v14c-2.7-1.2-5.3-1.2-8 0z\"></path><path d=\"M12 5.5c2.7-1.2 5.3-1.2 8 0v14c-2.7-1.2-5.3-1.2-8 0z\"></path>","logout":"<path d=\"M14 4.5h4.5v15H14\"></path><path d=\"M10 8l-4 4 4 4M6 12h9\"></path>","gift":"<rect x=\"3.5\" y=\"8.5\" width=\"17\" height=\"4\" rx=\"1\"></rect><path d=\"M5 12.5v8h14v-8M12 8.5v12\"></path><path d=\"M12 8.5c-1.5-3.5-5.5-4-5.5-1.5S10 8.5 12 8.5zM12 8.5c1.5-3.5 5.5-4 5.5-1.5S14 8.5 12 8.5z\"></path>","down":"<path d=\"M6 9l6 6 6-6\"></path>","heart":"<path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"></path>","chev":"<path d=\"M9 6l6 6-6 6\"></path>","chev-l":"<path d=\"M15 6l-6 6 6 6\"></path>","arrow":"<path d=\"M4 12h15M13.5 6.5L19 12l-5.5 5.5\"></path>","doc-check":"<path d=\"M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4.5\"></path><path d=\"M13.5 3L19 8.5V12\"></path><path d=\"M13.5 3v5.5H19\"></path><path d=\"M8.5 12.5h6M8.5 16h3\"></path><circle cx=\"17.5\" cy=\"17.5\" r=\"4\"></circle><path d=\"M15.8 17.6l1.2 1.2 2.3-2.4\"></path>","g-todas":"<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"></rect><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"></rect>","g-frio":"<path d=\"M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M21 14l-4 1 1 4M3 14l4 1-1 4M21 10l-4-1 1-4\"></path>","g-receta":"<path d=\"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 15h6M9 18h4\"></path>","g-precio":"<path d=\"M3 12 12 3h8v8l-9 10z\"></path><circle cx=\"16.5\" cy=\"6.5\" r=\"1\"></circle>","g-caja":"<path d=\"m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5\"></path>","g-preg":"<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9 8a3 3 0 1 1 5 2.3c-1.5 1-2 1.7-2 3.7M12 17h.01\"></path>","g-orden":"<path d=\"M8 3v18M4 7l4-4 4 4M16 21V3M12 17l4 4 4-4\"></path>","g-lectura":"<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path>","g-verif":"<rect x=\"5\" y=\"4\" width=\"14\" height=\"18\" rx=\"2\"></rect><rect x=\"9\" y=\"2\" width=\"6\" height=\"4\" rx=\"1\"></rect><path d=\"m8 13 3 3 5-6\"></path>","g-casa":"<path d=\"m2 11 10-9 10 9M5 10v11h5v-7h4v7h5V10\"></path>","g-star":"<path d=\"m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z\"></path>","g-flecha":"<path d=\"m9 6 6 6-6 6\"></path>","thumb-up":"<path d=\"M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7\"></path>","thumb-down":"<path d=\"M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8a2 2 0 0 1 2-1.7H17\"></path>","link":"<path d=\"M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1\"></path><path d=\"M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1\"></path>","warn":"<path d=\"M12 3 2 20h20z\"></path><path d=\"M12 10v4M12 17h.01\"></path>","bulb":"<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z\"></path>","star-o":"<path d=\"m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z\"></path>","headset":"<path d=\"M4 14v-3a8 8 0 0 1 16 0v3M4 12H3v5h4v-5zM20 12h1v5h-4v-5zM20 17c0 3-3 4-6 4\"></path>","sparkle":"<path d=\"M12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5Z\"></path>","regalo":"<rect x=\"4\" y=\"10\" width=\"16\" height=\"11\" rx=\"1\"></rect><path d=\"M3 7h18v4H3zM12 7v14M12 7c-9 0-5-9 0 0 5-9 9 0 0 0\"></path>","shield-ok":"<path d=\"M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM8 12l3 3 5-6\"></path>","lock2":"<rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"2\"></rect><path d=\"M8 10V7a4 4 0 1 1 8 0v3\"></path>","eye":"<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>","eye-off":"<path d=\"M3 3l18 18\"></path><path d=\"M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6\"></path><path d=\"M9.9 9.9a3 3 0 0 0 4.2 4.2\"></path>","wa":"<path d=\"M3.6 20.4l1.2-4A8.6 8.6 0 1 1 8 19.3z\"></path><path d=\"M9.3 8.4c.4-.4.9-.3 1.1.1l.7 1.4c.1.3 0 .6-.2.8l-.4.4a5 5 0 0 0 2.6 2.6l.4-.4c.2-.2.5-.3.8-.2l1.4.7c.4.2.5.7.1 1.1l-.5.5c-.6.6-1.6.7-2.4.3a8.3 8.3 0 0 1-4.1-4.1c-.4-.8-.3-1.8.3-2.4z\"></path>","download":"<path d=\"M12 4v11M7 10.5l5 5 5-5M5 20h14\"></path>","edit":"<path d=\"M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z\"></path><path d=\"M13.5 6.5l4 4\"></path>","x":"<path d=\"M6 6l12 12M18 6L6 18\"></path>","home2":"<path d=\"m3 10 9-7 9 7v10h-6v-6H9v6H3z\"></path>","receipt":"<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"></path><path d=\"M9 8h6M9 12h6M9 16h3\"></path>","card2":"<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"></rect><path d=\"M2 10h20M6 15h4\"></path>","doc2":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"></rect><path d=\"M8 8h8M8 12h8m-8 4 2 2 5-5\"></path>","bell2":"<path d=\"M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4\"></path>","photo":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"2.5\"></rect><circle cx=\"9\" cy=\"10\" r=\"1.7\"></circle><path d=\"M20.5 15.5l-4.8-4.6-8.2 8.1\"></path>","calendar":"<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"></rect><path d=\"M3.5 9.5h17M8 3v4M16 3v4\"></path><path d=\"M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 16.5h.01M12 16.5h.01M16.5 16.5h.01\" stroke-width=\"2.6\"></path>","shield-check":"<path d=\"M12 3l7.5 3v5.5c0 4.7-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.8-7.5-9.5V6z\"></path><path d=\"M8.6 12.2l2.4 2.4 4.6-4.8\"></path>","user-plus":"<circle cx=\"10\" cy=\"8\" r=\"4\"></circle><path d=\"M3 20.5c.8-3.6 3.6-5.5 7-5.5 1.6 0 3 .4 4.2 1.2\"></path><path d=\"M18.5 14v6M15.5 17h6\"></path>","box-snow":"<path d=\"M12 2.8l8.5 4.6v9.2L12 21.2l-8.5-4.6V7.4z\"></path><path d=\"M3.8 7.6L12 12l8.2-4.4M12 12v9\"></path><path d=\"M7.4 12.4v4M5.6 13.4l3.6 2M9.2 13.4l-3.6 2\"></path>","heart-pulse":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z\"></path><path d=\"M3.5 12.5h4l1.5-2.5 2.2 5 1.8-3.2h7.5\"></path>","instagram":"<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"></rect><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><circle cx=\"17.2\" cy=\"6.8\" r=\".7\" fill=\"currentColor\"></circle>","youtube":"<rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"4\"></rect><path d=\"M10 9.2v5.6l4.8-2.8z\"></path>","linkedin":"<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\"></rect><path d=\"M8 10.5v6M8 7.6v.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5\"></path>"};
 window.__AS__={"h_tropin":{"w":327,"h":720},"h_falopia":{"w":460,"h":291},"h_roid":{"w":300,"h":280},"c_crece":{"w":482,"h":520},"c_fert":{"w":450,"h":520},"c_roid":{"w":394,"h":460},"van":{"w":780,"h":388},"farm":{"w":271,"h":520},"s_celebra":{"w":900,"h":615},"s_online":{"w":860,"h":528},"s_promo":{"w":900,"h":604},"s_fria":{"w":860,"h":580},"s_medfria":{"w":860,"h":586},"s_hielera":{"w":820,"h":584},"p_pan_bolsa":{"w":413,"h":420},"p_mor_precio":{"w":233,"h":440},"p_roid_carro":{"w":406,"h":400},"p_azul_cel":{"w":266,"h":440},"p_gpod_caja":{"w":347,"h":400},"p_tro_receta":{"w":222,"h":440},"p_pan_camina":{"w":423,"h":400},"p_mor_idea":{"w":197,"h":420},"p_azul_hola":{"w":221,"h":420},"p_gpod_paq":{"w":239,"h":400},"p_plumas":{"w":347,"h":420},"p_gpod_tro":{"w":414,"h":420},"p_azul_asoma":{"w":340,"h":424},"p_tro_hola":{"w":176,"h":440},"p_mor_salta":{"w":118,"h":360},"p_gpod_fiesta":{"w":486,"h":380},"t_cetrotide-0-25-mg":{"w":132,"h":132},"t_crinone":{"w":132,"h":132},"t_genotropin-go-quick-12-mg":{"w":132,"h":132},"t_gonal-f-300-ui":{"w":132,"h":132},"t_gonal-f-450-ui":{"w":132,"h":132},"t_gonal-f-900-ui":{"w":132,"h":132},"t_lectrum-11-25-mg":{"w":132,"h":132},"t_lectrum-3-75-mg":{"w":132,"h":132},"t_letrozol-2-5-mg":{"w":132,"h":132},"t_lorelin-11-25-mg":{"w":132,"h":132},"t_lorelin-3-75-mg":{"w":132,"h":132},"t_ngenla-24-mg":{"w":132,"h":132},"t_ngenla-60-mg":{"w":132,"h":132},"t_omnitrope-10-mg":{"w":132,"h":132},"t_omnitrope-15-mg":{"w":132,"h":132},"t_ovidrel-f-pen-250mcg":{"w":132,"h":132},"t_pergoveris-150-75-ui":{"w":132,"h":132},"t_pergoveris-300-150-ui":{"w":132,"h":132},"t_pergoveris-450-225-ui":{"w":132,"h":132},"t_pergoveris-900-450-ui":{"w":132,"h":132},"t_saizen-12-mg":{"w":132,"h":132},"t_saizen-20-mg":{"w":132,"h":132},"t_saizen-6-mg":{"w":132,"h":132},"g_gonal-f-300-ui":{"w":520,"h":520},"g_ngenla-24-mg":{"w":520,"h":520},"g_genotropin-go-quick-12-mg":{"w":520,"h":520},"n_mision":{"w":115,"h":111},"n_vision":{"w":94,"h":93},"n_valor":{"w":98,"h":98},"n_permisos":{"w":104,"h":106},"n_conf_esp":{"w":70,"h":78},"n_conf_aten":{"w":94,"h":67},"n_conf_envio":{"w":122,"h":73},"n_conf_cal":{"w":75,"h":92},"n_pin_tq":{"w":60,"h":76},"n_pin_sa":{"w":60,"h":76},"n_camion":{"w":520,"h":274},"k_tropin_lupa":{"w":320,"h":420},"k_botiquin":{"w":489,"h":285},"k_pancreo":{"w":399,"h":420},"k_tab_todos":{"w":73,"h":71},"k_tab_gh":{"w":63,"h":81},"k_tab_fe":{"w":105,"h":75},"k_tab_an":{"w":89,"h":75},"k_filtro":{"w":59,"h":50},"a_tropin":{"w":220,"h":440},"a_laptop":{"w":440,"h":285},"a_pancreo":{"w":383,"h":360},"a_roid":{"w":360,"h":262},"a_t_pedidos":{"w":140,"h":138},"a_t_recetas":{"w":140,"h":151},"a_t_cuenta":{"w":140,"h":126},"a_t_productos":{"w":140,"h":120},"a_q_cuenta":{"w":72,"h":79},"a_q_carrito":{"w":72,"h":65},"a_q_receta":{"w":72,"h":89},"a_q_frio":{"w":72,"h":81},"a_c_wa":{"w":100,"h":103},"a_c_tel":{"w":100,"h":103},"a_c_mail":{"w":100,"h":103},"r_azul":{"w":380,"h":629},"r_listo":{"w":520,"h":527},"r_verde":{"w":271,"h":546},"r_explora":{"w":820,"h":548},"ac_gpod":{"w":640,"h":407},"ac_cerdito":{"w":470,"h":423},"ac_cal":{"w":200,"h":201},"ac_nube":{"w":900,"h":251},"ac_escritorio":{"w":760,"h":541},"sg_caja":{"w":170,"h":97},"n_adn":{"w":640,"h":1072},"gu_hero":{"w":579,"h":317},"gu_1":{"w":434,"h":302},"gu_2":{"w":242,"h":480},"gu_3":{"w":268,"h":311},"gu_4":{"w":525,"h":305},"gu_5":{"w":527,"h":295},"gu_6":{"w":505,"h":305},"gu_camfrio":{"w":520,"h":274},"gu_etiqueta":{"w":244,"h":460},"gu_cal":{"w":360,"h":361},"gu_refri":{"w":192,"h":280},"gu_nevera":{"w":183,"h":142},"gu_avion":{"w":179,"h":96},"gu_maleta":{"w":115,"h":177},"gu_disp":{"w":396,"h":460},"in_pancreo":{"w":420,"h":409},"p_pregunta":{"w":460,"h":655},"sg_lista":{"w":400,"h":607},"sg_cajahl":{"w":480,"h":383}};
 window.__ISO__="assets/iso.svg";</script>
 <script>{
@@ -2158,15 +2372,22 @@ const PR = window.__PR__, IC = window.__IC__, AS = window.__AS__, ISO = window._
 const GN = { gh: 'Hormona de crecimiento', fe: 'Fertilidad', an: 'Análogos' };
 const S = { member: false, name: 'Ana', cart: [{ s: 'gonal-f-300-ui', q: 2 }, { s: 'ovidrel-f-pen-250mcg', q: 1 }], filter: 'todos', q: '', sort: 'rel',
   cur: 'gonal-f-300-ui', after: 'mi-cuenta', specs: new Set(), labs: new Set(), faqT: '', faqAll: false, calc: { s: 'gonal-f-300-ui', q: 2 }, likes: new Set(), view: '', rx: false, entered: false, rgMode: '', atab: 'resumen', seen: false, full: '', email: '', wa: '' };
-try { const v = JSON.parse(localStorage.getItem('hl4') || 'null'); if (v) { S.member = !!v.member; S.name = v.name || 'Ana'; } } catch (e) {}
-const persist = () => { try { localStorage.setItem('hl4', JSON.stringify({ member: S.member, name: S.name })); } catch (e) {} };
+/* favoritos de ejemplo para la cuenta de prueba; los demás se guardan en este dispositivo */
+const LIKE0 = ['gonal-f-450-ui', 'cetrotide-0-25-mg', 'crinone'];
+const likeOk = a => new Set((Array.isArray(a) ? a : []).filter(s => PR.some(p => p.s === s)));
+try { const v = JSON.parse(localStorage.getItem('hl4') || 'null'); if (v) { S.member = !!v.member; S.name = v.name || 'Ana'; S.likes = likeOk(Array.isArray(v.likes) ? v.likes : S.member ? LIKE0 : []); } } catch (e) {}
+const persist = () => { try { localStorage.setItem('hl4', JSON.stringify({ member: S.member, name: S.name, likes: [...S.likes] })); } catch (e) {} };
+/* compra programada: descuento de ejemplo sobre el precio HormoLand, frecuencias y días de aviso */
+const SUBP = 5, SUBD = [15, 30, 45, 60, 90], SUBN = 3, PROC = 'Mercado Pago';
+const subPrice = p => Math.round(p.h * (100 - SUBP) / 100);
 const P = s => PR.find(p => p.s === s) || PR[0];
 const fmt = n => '$' + Math.round(n).toLocaleString('es-MX');
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const cap = t => t ? t[0].toUpperCase() + t.slice(1) : '';
 const I = (n, s = 22) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
-const totals = () => { let r = 0, h = 0; for (const l of S.cart) { const p = P(l.s); r += p.r * l.q; h += p.h * l.q; } return { r, h, save: r - h }; };
+const totals = () => { let r = 0, h = 0, sub = 0; for (const l of S.cart) { const p = P(l.s); r += p.r * l.q; h += p.h * l.q; if (l.every && S.member) sub += (p.h - subPrice(p)) * l.q; } return { r, h, sub, save: r - h, pay: h - sub }; };
+const hasPlan = () => S.member && S.cart.some(l => l.every);
 const cartCount = () => S.cart.reduce((a, l) => a + l.q, 0);
 const src = k => 'assets/' + k + '.' + ((AS[k] && AS[k].ext) || 'webp');
 const pic = (k, cls = '', alt = '', st = '', lazy = true) => { const a = AS[k] || { w: 300, h: 300 }; return `<img class="${cls}" src="${src(k)}" width="${a.w}" height="${a.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async"${st ? ` style="${st}"` : ''}>`; };
@@ -2234,7 +2455,7 @@ const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5
 function card(p, opt = {}) {
   return `<article class="pc${S.member ? ' member' : ''}${opt.btn ? ' pc-b' : ''}">
     <span class="pc-badge">${'<i>' + STAR + '</i>'}${S.member ? 'Tu precio HormoLand' : 'Precio HormoLand'}</span>
-    <button class="like" type="button" aria-pressed="${S.likes.has(p.s)}" aria-label="Guardar ${esc(p.n)}" data-like="${p.s}">${I('heart')}</button>
+    <button class="like" type="button" aria-pressed="${S.likes.has(p.s)}" aria-label="Guardar ${esc(p.n)} en favoritos" data-like="${p.s}">${I('heart')}</button>
     <a class="pc-img" href="#producto" data-go="${p.s}" tabindex="-1" aria-hidden="true">${pic(pimg(p), '', '')}</a>
     <span class="pc-lab">${p.l}</span><a class="pc-name" href="#producto" data-go="${p.s}">${p.n}</a><span class="pc-su">${p.su ? '(' + cap(p.su) + ')' : ''}</span>
     <div class="pc-pr">${S.member ? '' : `<s class="num"><span class="sr">Precio regular </span>${fmt(p.r)}</s>`}<span class="hl num"><span class="sr">Precio HormoLand </span>${fmt(p.h)}</span></div>
@@ -2400,6 +2621,26 @@ function vCatalogo() {
 }
 
 /* ===== vista: producto ===== */
+/* producto: favorito y forma de compra (única o programada) */
+const favPill = p => { const on = S.likes.has(p.s); return `<button class="pdp-fav${on ? ' on' : ''}" type="button" data-like="${p.s}">${I('heart', 18)}<span>${on ? 'Guardado en favoritos' : 'Guardar en favoritos'}</span></button>`; };
+const boOf = s => { if (!S.bo) S.bo = {}; if (!S.bo[s]) { const l = S.cart.find(x => x.s === s); S.bo[s] = { mode: l && l.every ? 'sub' : 'once', every: (l && l.every) || 30 }; } return S.bo[s]; };
+const pdpCta = p => `Agregar al carrito a ${fmt(boOf(p.s).mode === 'sub' ? subPrice(p) : p.h)}`;
+function buyOpts(p) {
+  const b = boOf(p.s), sub = b.mode === 'sub';
+  return `<fieldset class="buyopt"><legend class="lab-b">Cómo quieres recibirlo</legend>
+    <label class="bo${sub ? '' : ' on'}"><input type="radio" name="bo" value="once"${sub ? '' : ' checked'}><span class="bo-t"><b>Compra única</b><small>Un solo envío</small></span><b class="bo-p num">${fmt(p.h)}</b></label>
+    <label class="bo${sub ? ' on' : ''}"><input type="radio" name="bo" value="sub"${sub ? ' checked' : ''}><span class="bo-t"><b>Programa y ahorra<em class="bo-tag">${SUBP}% extra</em></b><small>Llega solo, sin volver a pedirlo</small></span><b class="bo-p num">${fmt(subPrice(p))}</b></label>
+    <div class="bo-more" id="boMore"${sub ? '' : ' hidden'}>
+      <div class="bo-every"><label for="boEvery">Enviar cada</label><select class="select" id="boEvery">${SUBD.map(d => `<option value="${d}"${d === b.every ? ' selected' : ''}>${d} días</option>`).join('')}</select></div>
+      <ul class="bo-list">${[`Te avisamos por WhatsApp ${SUBN} días antes de cada envío.`, 'Farmacia revisa tu receta antes de cada cobro.', 'Saltas, cambias o cancelas cuando quieras en Mi cuenta.'].map(x => `<li>${I('check', 15)}<span>${x}</span></li>`).join('')}</ul>
+    </div></fieldset>`;
+}
+function paintBo() {
+  const p = P(S.cur), b = boOf(p.s), sub = b.mode === 'sub';
+  $$('.bo').forEach(l => l.classList.toggle('on', $('input', l).checked));
+  const m = $('#boMore'); if (m) m.hidden = !sub;
+  const c = $('#pdpCta'); if (c) c.textContent = pdpCta(p);
+}
 function vProducto() {
   S.seen = true;
   const p = P(S.cur), base = p.n.split(' ')[0];
@@ -2408,7 +2649,7 @@ function vProducto() {
   if (rel.length < 4) rel = rel.concat(PR.filter(x => x.s !== p.s && !rel.includes(x) && !fam.includes(x)).slice(0, 4 - rel.length));
   return `<div class="wide page">${crumbs([['inicio', 'Inicio'], ['catalogo', 'Catálogo'], ['', p.n]])}
   <div class="pdp">
-    <div><div class="pdp-stage"><span class="photo">${pic(pimg(p), 'prod', 'Caja de ' + p.n, '', false).replace('<img', '<img id="pdpImg"')}</span>${pic(p.g === 'fe' ? 'c_fert' : p.g === 'gh' ? 'p_tro_hola' : 'c_roid', 'ch', '')}</div><p class="small" style="text-align:center;margin-top:10px">Foto de referencia. El empaque puede cambiar según el lote.</p></div>
+    <div><div class="pdp-stage"><span class="photo">${pic(pimg(p), 'prod', 'Caja de ' + p.n, '', false).replace('<img', '<img id="pdpImg"')}</span>${pic(p.g === 'fe' ? 'c_fert' : p.g === 'gh' ? 'p_tro_hola' : 'c_roid', 'ch', '')}${favPill(p)}</div><p class="small" style="text-align:center;margin-top:10px">Foto de referencia. El empaque puede cambiar según el lote.</p></div>
     <div class="pdp-buy">
       <a class="link" href="#catalogo" data-filter="todos">${p.l}</a>
       <h1 class="h1">${p.n}</h1>
@@ -2417,7 +2658,8 @@ function vProducto() {
       ${fam.length > 1 ? `<div style="display:flex;flex-direction:column;gap:8px;align-self:stretch"><b class="lab-b">Presentación</b><div class="variants">${fam.map(x => `<button class="var" type="button" data-var="${x.s}" aria-pressed="${x.s === p.s}"><b>${x.n.replace(base + ' ', '')}</b><span class="num">${fmt(x.h)} con tu cuenta</span></button>`).join('')}</div></div>` : ''}
       <div class="tiles"><div class="tile"><span class="small" style="font-weight:600">Precio regular</span><strong class="num">${fmt(p.r)}</strong><span class="small">Sin cuenta</span></div>
         <div class="tile hl"><span class="t"><span class="row" style="gap:8px">${iso('calc(16 * var(--u))')}Precio HormoLand</span><span class="save num">Ahorras ${fmt(p.r - p.h)}</span></span><strong class="num">${fmt(p.h)}</strong><span class="small" style="color:var(--ink)">${S.member ? 'Ya es tu precio' : 'Con tu cuenta gratis'}</span></div></div>
-      ${S.member ? `<button class="btn btn-lg btn-block" type="button" data-add="${p.s}">${I('cart', 20)}Agregar al carrito a ${fmt(p.h)}</button>` : `<a class="btn btn-lg btn-block" href="#registro" data-after="producto">Crear cuenta y pagar ${fmt(p.h)}</a><button class="btn btn-ol btn-lg btn-block" type="button" data-add="${p.s}">Agregar a precio regular</button><p class="small">¿Ya tienes cuenta? <a class="link" href="#registro" data-after="producto">Inicia sesión</a> para comprar a precio HormoLand.</p>`}
+      ${S.member ? `${buyOpts(p)}<button class="btn btn-lg btn-block" type="button" data-add="${p.s}" data-pdp id="pdpAdd">${I('cart', 20)}<span id="pdpCta">${pdpCta(p)}</span></button>` : `<a class="btn btn-lg btn-block" href="#registro" data-after="producto">Crear cuenta y pagar ${fmt(p.h)}</a><button class="btn btn-ol btn-lg btn-block" type="button" data-add="${p.s}">Agregar a precio regular</button><p class="small">¿Ya tienes cuenta? <a class="link" href="#registro" data-after="producto">Inicia sesión</a> para comprar a precio HormoLand.</p>
+      <p class="bo-tease">${I('repeat', 18)}<span>Con tu cuenta también puedes <b>programar tu compra</b> y ahorrar ${SUBP}% extra: tu tratamiento llega solo y te avisamos antes de cada envío.</span></p>`}
       <div class="promises">${promise('truck', 'A domicilio, en cadena de frío', 'Eliges día y horario al pagar.')}${promise('pin', 'O recoge en sucursal', 'Ciudad de México, Guadalajara, Querétaro o Monterrey.')}${promise('lock', 'Pago protegido', 'Se cobra hasta que farmacia aprueba tu receta.')}</div>
     </div></div>
   <div class="two" style="margin-top:calc(40 * var(--u))"><div><h2 class="h2" style="font-size:calc(26 * var(--u));margin-bottom:10px">Ficha del producto</h2>
@@ -2558,19 +2800,31 @@ function vRegistro() {
   </div>`;
 }
 
+/* ===== vista: favoritos ===== */
+const favLead = n => n ? `${plural(n, 'producto guardado', 'productos guardados')}. Toca el corazón para quitar uno.` : 'Ningún producto guardado. Toca el corazón de nuevo si quitaste uno por error.';
+function vFavoritos() {
+  const list = [...S.likes].map(P);
+  const head = `${crumbs([['inicio', 'Inicio'], ['', 'Favoritos']])}<div class="ptitle"><h1 class="h1">Tus favoritos</h1>${list.length ? `<p id="favLead">${favLead(list.length)}</p>` : ''}</div>`;
+  if (!list.length) return `<div class="wide page">${head}<div class="empty">${pic('p_azul_asoma', '', 'Pluma azul se asoma')}<b class="h3">Aún no tienes favoritos</b><p>Toca el corazón de cualquier producto para guardarlo aquí y encontrarlo rápido la próxima vez.</p><a class="btn btn-sm" href="#catalogo" data-filter="todos">Ir al catálogo</a></div></div>`;
+  return `<div class="wide page">${head}
+    <div class="fav-bar">${S.member ? `<p>${I('repeat', 18)}<span>¿Lo compras cada mes? En la página del producto elige <b>Programa y ahorra</b> y llega solo.</span></p>` : `<p>${I('heart', 18)}<span>Tus favoritos se guardan en este dispositivo. <a class="link" href="#registro" data-after="favoritos">Crea tu cuenta gratis</a> para verlos en cualquier lugar y pagarlos a precio HormoLand.</span></p>`}<button class="btn" type="button" data-addall>${I('cart', 18)}Agregar todo al carrito</button></div>
+    <div class="pgrid fav-grid" id="favGrid">${list.map(p => card(p, { btn: true })).join('')}</div></div>`;
+}
+
 /* ===== vista: carrito ===== */
 function vCarrito() {
   const t = totals();
   if (!S.cart.length) return `<div class="wide page">${crumbs([['inicio', 'Inicio'], ['', 'Carrito']])}<div class="empty">${pic('p_roid_carro', '', 'Roid empuja un carrito vacío')}<b class="h3">Tu carrito está vacío</b><p>Busca tu medicamento por nombre o sustancia y agrégalo aquí.</p><a class="btn btn-sm" href="#catalogo" data-filter="todos">Ir al catálogo</a></div></div>`;
-  const lines = S.cart.map(l => { const p = P(l.s); return `<div class="line"><div class="th">${pic(pimg(p), '', '')}</div>
-    <div class="meta"><span class="small">${p.l}</span><a class="pc-name" href="#producto" data-go="${p.s}">${p.n}</a><span class="chip" style="align-self:flex-start">${I('doc', 14)}Requiere receta</span></div>
+  const lines = S.cart.map(l => { const p = P(l.s), plan = S.member && l.every; return `<div class="line${plan ? ' planned' : ''}"><div class="th">${pic(pimg(p), '', '')}</div>
+    <div class="meta"><span class="small">${p.l}</span><a class="pc-name" href="#producto" data-go="${p.s}">${p.n}</a><span class="chip" style="align-self:flex-start">${I('doc', 14)}Requiere receta</span>
+      ${S.member ? `<label class="plan${plan ? ' on' : ''}"><span class="sr">Forma de compra de ${esc(p.n)}</span>${I('repeat', 16)}<select class="plan-sel" data-plan="${p.s}"><option value="0">Compra única</option>${SUBD.map(d => `<option value="${d}"${l.every === d ? ' selected' : ''}>Programada cada ${d} días</option>`).join('')}</select></label>` : ''}</div>
     <div class="stepper" role="group" aria-label="Piezas de ${esc(p.n)}"><button type="button" data-dec="${p.s}" aria-label="Quitar una pieza">${I('minus', 16)}</button><output>${l.q}</output><button type="button" data-inc="${p.s}" aria-label="Agregar una pieza">${I('plus', 16)}</button></div>
-    <div class="amt num"><span class="small">Regular ${fmt(p.r * l.q)}</span><b>HormoLand ${fmt(p.h * l.q)}</b><button class="link small" type="button" data-rm="${p.s}">Quitar</button></div></div>`; }).join('');
+    <div class="amt num"><span class="small">Regular ${fmt(p.r * l.q)}</span><b>HormoLand ${fmt(p.h * l.q)}</b>${plan ? `<span class="sub-save">Programa y ahorra −${fmt((p.h - subPrice(p)) * l.q)}</span>` : ''}<button class="link small" type="button" data-rm="${p.s}">Quitar</button></div></div>`; }).join('');
   return `<div class="wide page">${crumbs([['inicio', 'Inicio'], ['', 'Carrito']])}<div class="ptitle"><h1 class="h1">Tu carrito</h1></div>
   ${S.member ? '' : `<div class="nudge">${pic('p_roid_carro', '', 'Roid empuja su carrito')}<div><b class="t">Con tu cuenta, este carrito cuesta <span class="num">${fmt(t.h)}</span> en lugar de <span class="num">${fmt(t.r)}</span>.</b><span class="small">Crea tu cuenta gratis y ahorras <b class="num">${fmt(t.save)}</b> en este pedido.</span></div><a class="btn" href="#registro" data-after="carrito">Crear cuenta y ahorrar ${fmt(t.save)}</a></div>`}
   <div class="cols"><div><div>${lines}</div><div class="soft row" style="margin-top:16px;gap:12px;flex-wrap:nowrap">${I('doc')}<span class="small" style="color:var(--ink)">Una sola receta puede cubrir todos los productos. La subes en el siguiente paso, antes de pagar.</span></div><a class="link" href="#catalogo" data-filter="todos" style="display:inline-block;margin-top:12px">Seguir comprando</a></div>
   <div class="panel sticky"><h2 class="h2" style="font-size:calc(24 * var(--u));margin-bottom:12px">Resumen</h2>
-    ${S.member ? `<div class="sumrow muted"><span>Precio regular</span><span class="num">${fmt(t.r)}</span></div><div class="hlbox"><div class="sumrow"><span class="row" style="gap:8px;font-weight:700">${iso('calc(15 * var(--u))')}Ahorro de miembro</span><b class="num">−${fmt(t.save)}</b></div><div class="sumrow big"><span>Total</span><span class="num">${fmt(t.h)}</span></div></div><a class="btn btn-lg btn-block" href="#pago">Continuar con mi receta</a>`
+    ${S.member ? `<div class="sumrow muted"><span>Precio regular</span><span class="num">${fmt(t.r)}</span></div><div class="hlbox"><div class="sumrow"><span class="row" style="gap:8px;font-weight:700">${iso('calc(15 * var(--u))')}Ahorro de miembro</span><b class="num">−${fmt(t.save)}</b></div>${t.sub ? `<div class="sumrow"><span class="row" style="gap:8px;font-weight:700">${I('repeat', 16)}Programa y ahorra</span><b class="num">−${fmt(t.sub)}</b></div>` : ''}<div class="sumrow big"><span>Total</span><span class="num">${fmt(t.pay)}</span></div></div><a class="btn btn-lg btn-block" href="#pago">Continuar con mi receta</a>${t.sub ? `<p class="small sub-sum">${I('repeat', 16)}<span>Lo programado se repite solo. Te avisamos ${SUBN} días antes de cada envío.</span></p>` : ''}`
     : `<div class="sumrow"><span>Total a precio regular</span><b class="num">${fmt(t.r)}</b></div><div class="hlbox"><div class="sumrow"><span>Ahorro con tu cuenta</span><b class="num">−${fmt(t.save)}</b></div><div class="sumrow big"><span>Total con tu cuenta</span><span class="num">${fmt(t.h)}</span></div></div><a class="btn btn-lg btn-block" href="#registro" data-after="pago">Crear cuenta y pagar ${fmt(t.h)}</a><a class="btn btn-ol btn-block" href="#pago" style="margin-top:10px">Pagar ${fmt(t.r)} sin cuenta</a>`}
     <p class="small" style="margin-top:12px">El envío en cadena de frío se calcula con tu código postal.</p>
     <p class="small row" style="margin-top:8px;gap:10px;flex-wrap:nowrap">${I('lock', 18)}<span>Al pagar solo reservamos el cargo. Se cobra cuando farmacia aprueba tu receta.</span></p></div></div></div>`;
@@ -2578,8 +2832,12 @@ function vCarrito() {
 
 /* ===== vista: pago ===== */
 function vPago() {
-  const t = totals(), ship = 190, total = (S.member ? t.h : t.r) + ship;
+  const t = totals(), ship = 190, total = (S.member ? t.pay : t.r) + ship, plan = hasPlan();
   const pills = (g, items, on) => `<div class="pills" role="group" data-group="${g}">${items.map((x, i) => `<button class="pill" type="button" data-pill="${g}" aria-pressed="${i === on}">${x[0]}${x[1] ? `<span>${x[1]}</span>` : ''}</button>`).join('')}</div>`;
+  const cards = S.member ? AC.cards : [], defc = Math.max(0, cards.findIndex(c => c.def));
+  const pays = [...cards.map(c => [`${c.brand} terminación ${c.last4}`, c.def ? 'Tu tarjeta predeterminada' : `Vence ${c.exp}`]), cards.length ? ['Otra tarjeta', 'Crédito o débito'] : ['Tarjeta de crédito o débito', 'Reservamos el cargo y se cobra al aprobar la receta'], ...(plan ? [] : [['Transferencia SPEI', 'Te enviamos la CLABE al aprobar la receta']])];
+  const pl = S.cart.filter(l => l.every), plNames = pl.map(l => `${P(l.s).n} cada ${l.every} días`);
+  const lineAmt = l => { const p = P(l.s); return (S.member ? (l.every ? subPrice(p) : p.h) : p.r) * l.q; };
   return `<div class="wide page">${crumbs([['carrito', 'Carrito'], ['', 'Receta, entrega y pago']])}<div class="ptitle"><h1 class="h1">Receta, entrega y pago</h1></div>
   <div class="cols"><div style="display:flex;flex-direction:column;gap:calc(16 * var(--u))">
     <div class="panel"><div class="blk-h"><span class="stn">1</span><div><h2 class="h2">Tu receta</h2><span class="small">La revisa una persona de farmacia antes de cobrarte.</span></div></div>
@@ -2590,13 +2848,16 @@ function vPago() {
       ${pills('dir', [['Casa', 'Calle Ejemplo 123, Col. Centro, Ciudad de México'], ['Recoger en sucursal', 'CDMX, Guadalajara, Querétaro o Monterrey']], 0)}
       <b class="lab-b">Día de entrega</b>${pills('dia', [['vie 27 nov'], ['sáb 28 nov'], ['lun 30 nov'], ['mar 1 dic'], ['mié 2 dic']], 0)}
       <b class="lab-b">Horario</b>${pills('hora', [['9:00 a 12:00'], ['12:00 a 15:00'], ['15:00 a 18:00'], ['18:00 a 20:00']], 1)}</div>
-    <div class="panel"><div class="blk-h"><span class="stn" style="background:#262C38">3</span><div><h2 class="h2">Pago</h2><span class="small">Procesado por Mercado Pago. No guardamos los datos de tu tarjeta.</span></div></div>
-      ${pills('pago', [['Tarjeta terminación 4417', 'Reservamos el cargo y se cobra al aprobar la receta'], ['Otra tarjeta', 'Crédito o débito'], ['Transferencia SPEI', 'Te enviamos la CLABE al aprobar la receta']], 0)}
+    <div class="panel"><div class="blk-h"><span class="stn" style="background:#262C38">3</span><div><h2 class="h2">Pago</h2><span class="small">Lo procesa ${PROC}. Solo vemos la marca y los últimos 4 dígitos de tu tarjeta.</span></div></div>
+      ${pills('pago', pays, defc)}
+      ${S.member ? `<a class="link small pay-manage" href="#mi-cuenta" data-atab="pagos">${I('card2', 16)}Administrar mis tarjetas</a>` : ''}
+      ${plan ? `<div class="sub-note"><span class="sub-ic">${I('repeat', 20)}</span><div><b>Tu compra programada</b><p>${esc(plNames.join(' y '))}. El primer envío se cobra cuando farmacia aprueba tu receta. Los siguientes se cobran a la tarjeta que elijas aquí y te avisamos por WhatsApp ${SUBN} días antes. Las compras programadas se pagan con tarjeta.</p></div></div>
+      <label class="check"><input type="checkbox" id="subOk">Acepto que HormoLand cobre cada envío programado a mi tarjeta, solo después de que farmacia apruebe mi receta. Puedo saltar, pausar o cancelar en Mi cuenta.</label><span class="err" id="eSub" aria-live="polite"></span>` : ''}
       <label class="check"><input type="checkbox">Necesito factura</label></div></div>
   <div class="panel sticky"><h2 class="h2" style="font-size:calc(24 * var(--u));margin-bottom:12px">Resumen</h2>
-    ${S.cart.map(l => `<div class="sumrow" style="margin-bottom:8px"><span>${l.q} × ${P(l.s).n}</span><b class="num">${fmt((S.member ? P(l.s).h : P(l.s).r) * l.q)}</b></div>`).join('')}
+    ${S.cart.map(l => `<div class="sumrow" style="margin-bottom:8px"><span>${l.q} × ${P(l.s).n}${S.member && l.every ? `<small class="sub-tag">${I('repeat', 13)}Cada ${l.every} días</small>` : ''}</span><b class="num">${fmt(lineAmt(l))}</b></div>`).join('')}
     <div style="border-block:1px solid var(--line);margin:12px 0;padding:12px 0;display:flex;flex-direction:column;gap:8px">
-      ${S.member ? `<div class="sumrow muted"><span>Precio regular</span><span class="num">${fmt(t.r)}</span></div><div class="sumrow hlbox" style="flex-direction:row;margin:0"><b class="row" style="gap:8px">${iso('calc(15 * var(--u))')}Ahorro de miembro</b><b class="num">−${fmt(t.save)}</b></div>` : `<div class="sumrow hlbox" style="flex-direction:row;margin:0"><span>Con tu cuenta pagarías</span><b class="num">${fmt(t.h + ship)}</b></div>`}
+      ${S.member ? `<div class="sumrow muted"><span>Precio regular</span><span class="num">${fmt(t.r)}</span></div><div class="sumrow hlbox" style="flex-direction:row;margin:0"><b class="row" style="gap:8px">${iso('calc(15 * var(--u))')}Ahorro de miembro</b><b class="num">−${fmt(t.save)}</b></div>${t.sub ? `<div class="sumrow hlbox" style="flex-direction:row;margin:0"><b class="row" style="gap:8px">${I('repeat', 16)}Programa y ahorra</b><b class="num">−${fmt(t.sub)}</b></div>` : ''}` : `<div class="sumrow hlbox" style="flex-direction:row;margin:0"><span>Con tu cuenta pagarías</span><b class="num">${fmt(t.h + ship)}</b></div>`}
       <div class="sumrow"><span>Envío en cadena de frío</span><span class="num">${fmt(ship)}</span></div></div>
     <div class="sumrow big"><span>Total</span><span class="num">${fmt(total)}</span></div>
     <button class="btn btn-lg btn-block" type="button" id="payBtn" style="margin-top:16px">Reservar pago y enviar receta</button>
@@ -2609,7 +2870,7 @@ const TRACK = [['Pedido recibido', 'Con tu receta y la reserva de pago.'], ['Rec
   ['Empacado en frío', 'Con refrigerantes y sello de seguridad.'], ['En ruta', ''], ['Entregado', 'Guárdalo de inmediato como indica la etiqueta.']];
 const SLOTS = ['9:00 a 12:00', '12:00 a 15:00', '15:00 a 18:00'];
 const SGS = { c: 1, slot: '12:00 a 15:00', run: false, prep: new Set(), log: [] };
-const sgTotal = () => { const t = totals(); return { t, tot: (S.member ? t.h : t.r) + ENVIO, alt: t.h + ENVIO }; };
+const sgTotal = () => { const t = totals(); return { t, tot: (S.member ? t.pay : t.r) + ENVIO, alt: t.h + ENVIO }; };
 const sgDay = () => { const d = new Date(); let n = 0; while (n < 2) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) n++; } return d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); };
 const SGCHIP = [null, ['clock', 'Receta en revisión'], ['check', 'Receta aprobada'], ['check', 'Pago confirmado'], ['snow', 'Empacado en frío'], ['truck', 'En ruta'], ['check', 'Entregado']];
 const SGVAN = [0, 0, 0, 0, .07, .7, 1];
@@ -2703,8 +2964,8 @@ function vSeguimiento() {
 
   <section class="cwide sg-band${S.member ? ' mem' : ''}" aria-labelledby="sgBT">
     ${S.member ? say('ac_cerdito', 'sg-band-art', '¡Otro ahorro para tu alcancía!', true) : say('r_azul', 'sg-band-art', '¡Con tu cuenta pagas menos desde el siguiente pedido!', true)}
-    <div class="sg-band-tx">${S.member ? `<h2 class="h2" id="sgBT">Ahorraste ${fmt(t.save)} en este pedido</h2><p>Con tu precio HormoLand. Te recordamos resurtir el lunes 21 de diciembre por WhatsApp.</p>` : `<h2 class="h2" id="sgBT">Con tu cuenta, este pedido costaría ${fmt(alt)}</h2><p>Ahorrarías ${fmt(t.save)} y tendrías tus pedidos, recetas y facturas en un solo lugar. Crear tu cuenta es gratis.</p>`}</div>
-    ${S.member ? `<a class="rg-btn" href="#mi-cuenta" data-atab="recordatorios">Ver mis recordatorios ${I('arrow', 20)}</a>` : `<a class="rg-btn" href="#registro">Crear cuenta gratis ${I('arrow', 20)}</a>`}
+    <div class="sg-band-tx">${S.member && t.sub ? `<h2 class="h2" id="sgBT">Ahorraste ${fmt(t.save + t.sub)} en este pedido</h2><p>Con tu precio HormoLand y Programa y ahorra. Tu siguiente envío llega solo el ${fday(addDays(new Date(), Math.min(...S.cart.filter(l => l.every).map(l => l.every))))} y te avisamos ${SUBN} días antes.</p>` : S.member ? `<h2 class="h2" id="sgBT">Ahorraste ${fmt(t.save)} en este pedido</h2><p>Con tu precio HormoLand. Te recordamos resurtir el lunes 21 de diciembre por WhatsApp.</p>` : `<h2 class="h2" id="sgBT">Con tu cuenta, este pedido costaría ${fmt(alt)}</h2><p>Ahorrarías ${fmt(t.save)} y tendrías tus pedidos, recetas y facturas en un solo lugar. Crear tu cuenta es gratis.</p>`}</div>
+    ${S.member && t.sub ? `<a class="rg-btn" href="#mi-cuenta" data-atab="programadas">Ver compras programadas ${I('arrow', 20)}</a>` : S.member ? `<a class="rg-btn" href="#mi-cuenta" data-atab="recordatorios">Ver mis recordatorios ${I('arrow', 20)}</a>` : `<a class="rg-btn" href="#registro">Crear cuenta gratis ${I('arrow', 20)}</a>`}
   </section>
 
   <div class="cwide sg-two sg-last">
@@ -2731,17 +2992,27 @@ const SAVED = ORD.filter(o => o.st === 'ok').reduce((a, o) => { const t = oSum(o
 const OST = { rev: ['sa', 'clock', 'Receta en revisión'], ok: ['', 'check', 'Entregado'] };
 const ostChip = st => `<span class="ac-chip ${OST[st][0]}">${I(OST[st][1], 15)}${OST[st][2]}</span>`;
 const STATES = ['Baja California', 'Sonora', 'Sinaloa', 'Nuevo León', 'Tamaulipas', 'Jalisco', 'Hidalgo', 'Estado de México', 'Ciudad de México', 'Yucatán', 'Quintana Roo'];
-const ATABS = [['resumen', 'Resumen', 'home2'], ['pedidos', 'Pedidos', 'cart'], ['recetas', 'Recetas', 'doc'], ['recordatorios', 'Recordatorios', 'bell2'], ['direcciones', 'Direcciones', 'pin'], ['facturas', 'Facturas', 'card2'], ['datos', 'Mis datos', 'user']];
+const ATABS = [['resumen', 'Resumen', 'home2'], ['pedidos', 'Pedidos', 'cart'], ['programadas', 'Compras programadas', 'repeat'], ['favoritos', 'Favoritos', 'heart'], ['recetas', 'Recetas', 'doc'], ['recordatorios', 'Recordatorios', 'bell2'], ['direcciones', 'Direcciones', 'pin'], ['pagos', 'Métodos de pago', 'card2'], ['facturas', 'Facturas', 'receipt'], ['datos', 'Mis datos', 'user']];
 const fdate = d => d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
-const fnext = days => { const d = new Date(); d.setDate(d.getDate() + days); return d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); };
+const fday = d => d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+const fshort = d => d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace('.', '');
+const addDays = (d, n) => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
+const fnext = days => fday(addDays(new Date(), days));
+/* la fecha de ejemplo avanza de ciclo en ciclo para no quedar en el pasado */
+const rollNext = (iso, every) => { let d = addDays(new Date(iso + 'T12:00:00'), 0); const min = addDays(new Date(), SUBN + 1); while (d < min) d = addDays(d, every); return d; };
 const telf = w => { const d = String(w || '').replace(/\D/g, ''); return d.length === 10 ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}` : d; };
 const AC = {
   rxs: [{ d: '25 nov 2026', f: 'receta-noviembre.jpg', items: 'Gonal-f 300 UI, Ovidrel 250 mcg', st: 'rev', o: 'HL-10482' },
     { d: '27 oct 2026', f: 'receta-octubre.pdf', items: 'Gonal-f 300 UI, Ovidrel 250 mcg, Crinone, Letrozol 2.5 mg', st: 'ok', o: 'HL-10311' },
     { d: '29 sep 2026', f: 'receta-septiembre.jpg', items: 'Gonal-f 300 UI, Ovidrel 250 mcg, Letrozol 2.5 mg', st: 'ok', o: 'HL-10154' }],
-  rem: [{ s: 'gonal-f-300-ui', every: 30, next: 'lunes 21 de diciembre', wa: true, mail: false, on: true },
-    { s: 'ovidrel-f-pen-250mcg', every: 30, next: 'lunes 21 de diciembre', wa: true, mail: true, on: true },
+  /* Gonal-f ya no tiene recordatorio: llega solo con su compra programada */
+  rem: [{ s: 'ovidrel-f-pen-250mcg', every: 30, next: 'lunes 21 de diciembre', wa: true, mail: true, on: true },
     { s: 'crinone', every: 30, next: '', wa: true, mail: false, on: false }],
+  /* solo guardamos lo que devuelve el procesador: marca, terminación y vencimiento */
+  cards: [{ id: 'c1', brand: 'Visa', kind: 'crédito', last4: '4417', exp: '08/28', name: '', def: true },
+    { id: 'c2', brand: 'Mastercard', kind: 'débito', last4: '8820', exp: '01/27', name: '', def: false }],
+  subs: [{ s: 'gonal-f-300-ui', q: 1, every: 30, next: rollNext('2026-12-21', 30), card: 'c1', dir: 0, rx: 'ok', st: 'on' },
+    { s: 'letrozol-2-5-mg', q: 1, every: 30, next: rollNext('2026-12-28', 30), card: 'c2', dir: 0, rx: 'new', st: 'off' }],
   dirs: [{ n: 'Casa', st: 'Calle de los Pinos 45, int. 2', col: 'Col. Del Valle, Benito Juárez', cp: '03100', city: 'Ciudad de México', state: 'Ciudad de México', note: 'Timbre 2. Hay alguien de 9:00 a 18:00.', def: true },
     { n: 'Oficina', st: 'Av. Patria 1201, piso 3', col: 'Col. Jardines Universidad', cp: '45110', city: 'Zapopan', state: 'Jalisco', note: 'Recepción en planta baja.', def: false }],
   fis: { rfc: 'LOPA900215JT8', rs: '', reg: '605 · Sueldos y salarios', cp: '03100', uso: 'G03 · Gastos en general' },
@@ -2758,9 +3029,10 @@ function rxRow(r) { return `<li class="ac-rx"><span class="ac-rxi">${I('doc2', 2
 function remRow(r, i, mini) {
   const p = P(r.s);
   return `<li class="ac-rem${r.on ? '' : ' off'}"><span class="ac-rimg">${pic(pimg(p), '', '')}</span><span class="ac-remt"><b>${esc(p.n)}</b><span>${r.on ? `Cada ${r.every} días · próximo aviso el ${r.next}` : 'En pausa'}</span>
-    ${mini ? '' : `<span class="ac-chan"><label class="ac-ck"><input type="checkbox" data-rem="${i}" data-k="wa"${r.wa ? ' checked' : ''}>WhatsApp</label><label class="ac-ck"><input type="checkbox" data-rem="${i}" data-k="mail"${r.mail ? ' checked' : ''}>Correo</label></span>`}</span>
+    ${mini ? '' : `<span class="ac-chan"><label class="ac-ck"><input type="checkbox" data-rem="${i}" data-k="wa"${r.wa ? ' checked' : ''}>WhatsApp</label><label class="ac-ck"><input type="checkbox" data-rem="${i}" data-k="mail"${r.mail ? ' checked' : ''}>Correo</label><button class="link ac-rprog" type="button" data-subnew="${r.s}" data-every="${r.every}">${I('repeat', 15)}Programar compra<span class="sr"> de ${esc(p.n)}</span></button></span>`}</span>
     <label class="ac-sw"><input type="checkbox" role="switch" data-rem="${i}" data-k="on"${r.on ? ' checked' : ''}><i aria-hidden="true"></i><span class="sr">Aviso de ${esc(p.n)}</span></label></li>`;
 }
+const remList = () => AC.rem.length ? AC.rem.map((r, i) => remRow(r, i)).join('') : '<li class="ac-none">Sin avisos por ahora. Agrega uno abajo.</li>';
 function orderCard(o) {
   const t = oSum(o);
   return `<article class="ac-panel ac-order" aria-labelledby="o${o.id}">
@@ -2777,14 +3049,16 @@ function dirCard(d, i) {
     <div class="ac-da">${d.def ? '<span class="ac-dnote">Aquí llegan tus pedidos</span>' : `<button class="link" type="button" data-defdir="${i}">Usar como predeterminada</button><button class="link ac-del" type="button" data-deldir="${i}">Eliminar</button>`}</div></article>`;
 }
 function acResumen() {
-  const t = oSum(ORD[0]);
+  const t = oSum(ORD[0]), ns = nextSub(), nr = AC.rem.find(r => r.on && r.next);
   return `<section class="ac-hero" aria-labelledby="acT">${pic('ac_nube', 'ac-cloud', '', '', false)}
       <div class="ac-hero-tx"><h1 class="ac-h1" id="acT" tabindex="-1">Hola, ${esc(S.name)}${KSV.spark('#F6B23C', 'h')}</h1><p>Aquí puedes gestionar tus pedidos, recetas, recordatorios y más.</p></div>
       ${say('ac_gpod', 'ac-gpod', '¡Todo en orden! Tu receta ya está con farmacia.', true)}</section>
     <div class="ac-cards">
       <article class="ac-save"><h2>Tu ahorro con precio HormoLand en 2026</h2><strong class="num" id="saveBig" data-v="0">${fmt(0)}</strong><p>En 3 pedidos, comparado con el precio regular.</p>${say('ac_cerdito', 'ac-pig', '¡Cada pedido suma a tu alcancía!', true)}</article>
       <article class="ac-cur"><h2>Pedido en curso</h2><b class="ac-id">${ORD[0].id}</b>${ostChip('rev')}<a class="link ac-link" href="#seguimiento">Ver seguimiento ${I('arrow', 16)}</a></article>
-      <article class="ac-next"><h2>Próximo resurtido</h2><b class="ac-pn">Gonal-f 300 UI</b><p>Te lo recordamos el lunes 21 de diciembre por WhatsApp.</p>${pic('ac_cal', 'ac-cal', '')}<button class="ac-btn" type="button" data-add="gonal-f-300-ui">${I('repeat', 18)}Pedir otra vez</button></article>
+      ${ns ? `<article class="ac-next"><h2>Próxima compra programada</h2><b class="ac-pn">${esc(P(ns.s).n)}</b><p>Llega el ${fday(ns.next)}. Te avisamos ${SUBN} días antes.</p>${pic('ac_cal', 'ac-cal', '')}<button class="ac-btn" type="button" data-atab="programadas">${I('repeat', 18)}Ver programadas</button></article>`
+      : nr ? `<article class="ac-next"><h2>Próximo resurtido</h2><b class="ac-pn">${esc(P(nr.s).n)}</b><p>Te lo recordamos el ${nr.next} por WhatsApp.</p>${pic('ac_cal', 'ac-cal', '')}<button class="ac-btn" type="button" data-add="${nr.s}">${I('repeat', 18)}Pedir otra vez</button></article>`
+      : `<article class="ac-next"><h2>Próximo resurtido</h2><b class="ac-pn">Sin avisos activos</b><p>Programa tus compras o crea un recordatorio para no quedarte sin tu tratamiento.</p>${pic('ac_cal', 'ac-cal', '')}<button class="ac-btn" type="button" data-atab="recordatorios">${I('bell2', 18)}Crear recordatorio</button></article>`}
     </div>
     <section class="ac-panel ac-again" aria-labelledby="acAg"><div class="ac-ph"><h2 class="ac-h2" id="acAg">Volver a pedir</h2><button class="link ac-more" type="button" data-atab="pedidos">Ver historial completo ${I('arrow', 16)}</button></div>
       ${['gonal-f-300-ui', 'ovidrel-f-pen-250mcg'].map(againRow).join('')}</section>
@@ -2793,7 +3067,7 @@ function acResumen() {
         <ul class="ac-list">${AC.rxs.slice(0, 2).map(rxRow).join('')}</ul>
         <button class="btn btn-tq btn-sm ac-up" type="button" data-atab="recetas">${I('upload', 16)}Subir receta</button></section>
       <section class="ac-panel" aria-labelledby="acRm"><div class="ac-ph"><h2 class="ac-h2 sm" id="acRm">Recordatorios</h2><button class="link ac-more" type="button" data-atab="recordatorios">Administrar ${I('arrow', 16)}</button></div>
-        <ul class="ac-list">${AC.rem.slice(0, 2).map((r, i) => remRow(r, i, true)).join('')}</ul></section>
+        <ul class="ac-list">${AC.rem.length ? AC.rem.slice(0, 2).map((r, i) => remRow(r, i, true)).join('') : '<li class="ac-none">Sin avisos por ahora.</li>'}</ul></section>
     </div>
     <section class="ac-panel" aria-labelledby="acPr"><div class="ac-ph"><h2 class="ac-h2 sm" id="acPr">Pedidos recientes</h2><button class="link ac-more" type="button" data-atab="pedidos">Ver todos ${I('arrow', 16)}</button></div>
       <ul class="ac-olist">${ORD.slice(0, 3).map(o => { const s = oSum(o); return `<li><b>${o.id}</b><span>${o.d}</span><span class="ac-oit">${o.items.map(([k, q]) => `${q} × ${esc(P(k).n)}`).join(', ')}</span><b class="num">${fmt(s.h + ENVIO)}</b>${ostChip(o.st)}</li>`; }).join('')}</ul></section>
@@ -2821,8 +3095,11 @@ function acRecetas() {
     <p class="ac-note">${I('lock2', 16)}Tu receta solo se usa para validar tus pedidos.</p>`;
 }
 function acRecordatorios() {
+  const act = AC.subs.filter(x => x.st === 'on');
   return `${acHead('Recordatorios', 'Te avisamos cuando toque resurtir, para que no te quedes sin tu tratamiento.', pic('ac_escritorio', 'ac-hart', ''))}
-    <section class="ac-panel" aria-labelledby="acRmT"><h2 class="ac-h3" id="acRmT">Tus avisos</h2><ul class="ac-list" id="acRemList">${AC.rem.map((r, i) => remRow(r, i)).join('')}</ul></section>
+    ${act.length ? `<div class="ac-subtip"><span class="ac-di">${I('repeat', 20)}</span><p><b>${esc(act.map(x => P(x.s).n).join(' y '))} ya ${act.length > 1 ? 'llegan solos' : 'llega solo'} con tu compra programada.</b> ¿Prefieres no pedir los demás cada vez? Toca Programar compra en cualquier aviso.</p><button class="btn btn-tq btn-sm" type="button" data-atab="programadas">Ver compras programadas</button></div>` : ''}
+    <section class="ac-panel" aria-labelledby="acRmT"><h2 class="ac-h3" id="acRmT">Tus avisos</h2><ul class="ac-list" id="acRemList">${remList()}</ul></section>
+    ${subNewDlg()}
     <form class="ac-panel ac-addrem" id="acAddRem"><h2 class="ac-h3">Agregar un recordatorio</h2>
       <div class="ac-row3"><div class="field"><label for="arS">Medicamento</label><select class="select" id="arS">${PR.map(p => `<option value="${p.s}">${esc(p.n)}</option>`).join('')}</select></div>
         <div class="field"><label for="arE">Avisarme cada</label><select class="select" id="arE">${[15, 30, 45, 60, 90].map(n => `<option value="${n}"${n === 30 ? ' selected' : ''}>${n} días</option>`).join('')}</select></div>
@@ -2885,7 +3162,98 @@ function acDatos() {
     <dialog class="ac-dlg" id="acDel" aria-labelledby="acDelT"><h2 class="ac-h3" id="acDelT">¿Eliminar tu cuenta?</h2><p>Perderás tu historial de pedidos, tus recetas guardadas y el precio HormoLand. Esto no se puede deshacer.</p>
       <div class="ac-fa"><button class="btn btn-ol" type="button" data-dlgclose autofocus>Conservar mi cuenta</button><button class="btn ac-danger" type="button" data-delok>Eliminar cuenta</button></div></dialog>`;
 }
-const ACV = { resumen: acResumen, pedidos: acPedidos, recetas: acRecetas, recordatorios: acRecordatorios, direcciones: acDirecciones, facturas: acFacturas, datos: acDatos };
+/* mi cuenta: compras programadas */
+const nextSub = () => AC.subs.filter(x => x.st === 'on').sort((a, b) => a.next - b.next)[0];
+const cardName = c => c ? `${c.brand} terminación ${c.last4}` : 'tu tarjeta';
+const defCard = () => AC.cards.find(c => c.def) || AC.cards[0];
+const subCardOf = x => AC.cards.find(c => c.id === x.card) || defCard();
+const expEnd = e => { const [m, y] = String(e).split('/').map(Number); return new Date(2000 + y, m, 0, 23, 59); };
+const expSoon = e => { const d = (expEnd(e) - new Date()) / 864e5; return d >= 0 && d <= 62; };
+const rxHas = s => AC.rxs.some(r => r.st === 'ok' && r.items.includes(P(s).n));
+function subCard(x, i) {
+  const p = P(x.s), on = x.st === 'on', warn = addDays(x.next, -SUBN), c = subCardOf(x);
+  const sel = (k, lab, list, cur) => `<div class="field"><label for="sb${k}${i}">${lab}</label><select class="select" id="sb${k}${i}" data-sub="${i}" data-subk="${k}">${list.map(([v, l]) => `<option value="${v}"${String(v) === String(cur) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;
+  const rx = x.rx === 'ok' ? `<p class="ac-subrx ok">${I('check', 16)}<span>Tu receta está aprobada para el siguiente envío.</span></p>`
+    : x.rx === 'rev' ? `<p class="ac-subrx">${I('clock', 16)}<span>Farmacia está revisando tu receta. Te avisamos por WhatsApp.</span></p>`
+    : `<div class="ac-subrx warn">${I('warn', 16)}<span>${on ? `Tu receta ya no cubre más envíos. Sube una nueva antes del ${fday(warn)} para que tu envío salga a tiempo.` : 'Tu receta ya no cubre más envíos. Sube una nueva para reanudar esta compra.'}</span><button class="btn btn-tq btn-sm" type="button" data-atab="recetas">${I('upload', 16)}Subir receta</button></div>`;
+  return `<article class="ac-panel ac-sub${on ? '' : ' off'}" aria-labelledby="sub${i}">
+    <div class="ac-subh"><span class="ac-rimg">${pic(pimg(p), '', '')}</span>
+      <span class="ac-subt"><h2 class="ac-h3" id="sub${i}">${esc(p.n)}</h2><span><b class="num">${fmt(subPrice(p) * x.q)}</b> por envío, con ${SUBP}% extra de ahorro</span></span>
+      ${on ? `<span class="ac-chip">${I('repeat', 15)}Activa</span>` : `<span class="ac-chip sa">${I('clock', 15)}En pausa</span>`}</div>
+    <div class="ac-subbody">
+      <div class="ac-subnext">${I('calendar', 22)}<span><small>Próximo envío</small><b>${on ? cap(fday(x.next)) : 'En pausa'}</b><small>${on ? `Te avisamos el ${fday(warn)} por WhatsApp.` : 'No enviamos ni cobramos nada mientras esté en pausa.'}</small></span></div>
+      <div class="ac-subg">${sel('every', 'Frecuencia', SUBD.map(d => [d, `Cada ${d} días`]), x.every)}${sel('q', 'Piezas por envío', [1, 2, 3, 4, 5, 6].map(n => [n, plural(n, 'pieza', 'piezas')]), x.q)}${sel('card', 'Tarjeta', AC.cards.map(k => [k.id, cardName(k)]), c ? c.id : '')}${sel('dir', 'Entrega en', AC.dirs.map((d, j) => [j, d.n]), x.dir)}</div>
+    </div>
+    ${rx}
+    <div class="ac-suba">${on ? `<button class="btn btn-ol btn-sm" type="button" data-subskip="${i}">${I('calendar', 16)}Saltar el envío del ${fshort(x.next)}</button><button class="btn btn-ol btn-sm" type="button" data-subpause="${i}">Pausar</button>` : `<button class="btn btn-sm" type="button" data-subresume="${i}">${I('repeat', 16)}Reanudar</button>`}<button class="link ac-del" type="button" data-subcancel="${i}">Cancelar compra programada</button></div>
+  </article>`;
+}
+const subNewDlg = () => `<dialog class="ac-dlg ac-subdlg" id="acSubN" aria-labelledby="acSubNT"><form id="acSubNF" novalidate>
+    <h2 class="ac-h3" id="acSubNT">Programar una compra</h2>
+    <div class="field"><label for="snS">Medicamento</label><select class="select" id="snS">${PR.map(p => `<option value="${p.s}">${esc(p.n)}</option>`).join('')}</select></div>
+    <div class="ac-grid2"><div class="field"><label for="snE">Enviar cada</label><select class="select" id="snE">${SUBD.map(d => `<option value="${d}"${d === 30 ? ' selected' : ''}>${d} días</option>`).join('')}</select></div>
+      <div class="field"><label for="snQ">Piezas por envío</label><select class="select" id="snQ">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">${n}</option>`).join('')}</select></div></div>
+    <p class="ac-subsum" id="snSum" aria-live="polite"></p>
+    <div class="ac-fa"><button class="btn" type="submit" id="snOk">${I('repeat', 16)}Programar compra</button><button class="btn btn-ol" type="button" data-dlgclose>Cancelar</button></div>
+  </form></dialog>`;
+function acProgramadas() {
+  return `${acHead('Compras programadas', `Tu tratamiento llega solo, sin volver a pedirlo. Te avisamos ${SUBN} días antes de cada envío y puedes saltarlo, cambiarlo o cancelarlo cuando quieras.`, pic('ac_cal', 'ac-hart ac-subart', ''))}
+    <ol class="ac-how" aria-label="Cómo funciona una compra programada">
+      <li>${I('wa', 20)}<span><b>Te avisamos ${SUBN} días antes</b>Por WhatsApp, para confirmar tu horario de entrega.</span></li>
+      <li>${I('doc2', 20)}<span><b>Farmacia revisa tu receta</b>Si ya no cubre el envío, te pedimos una nueva antes de cobrar.</span></li>
+      <li>${I('snow', 20)}<span><b>Cobramos y enviamos en frío</b>A la tarjeta que elegiste, con ${SUBP}% extra de ahorro.</span></li></ol>
+    ${AC.subs.length ? `<div class="ac-stack" id="acSubs">${AC.subs.map(subCard).join('')}</div>` : `<div class="ac-panel ac-empty">${pic('ac_cal', '', '')}<b class="ac-h3">Aún no tienes compras programadas</b><p>En la página de tu medicamento elige Programa y ahorra, o convierte uno de tus recordatorios en compra programada.</p></div>`}
+    <button class="ac-adddir ac-addsub" type="button" data-subnew>${I('plus', 26)}<b>Programar otro medicamento</b></button>
+    <p class="ac-note">${I('lock2', 16)}Solo cobramos después de que farmacia aprueba tu receta.</p>
+    <p class="sample">Compras programadas y descuento de ejemplo para mostrar el diseño.</p>
+    <dialog class="ac-dlg" id="acSubX" aria-labelledby="acSubXT"><h2 class="ac-h3" id="acSubXT">¿Cancelar la compra programada?</h2><p id="acSubXP"></p><div class="ac-fa"><button class="btn btn-ol" type="button" data-dlgclose autofocus>Conservarla</button><button class="btn ac-danger" type="button" data-subcancelok>Cancelar compra programada</button></div></dialog>
+    ${subNewDlg()}`;
+}
+/* mi cuenta: favoritos */
+function favRow(s) {
+  const p = P(s);
+  return `<div class="ac-row ac-fav" data-fav="${p.s}"><span class="ac-rimg">${pic(pimg(p), '', '')}</span><span class="ac-rn"><a href="#producto" data-go="${p.s}"><b>${esc(p.n)}</b></a><small>${esc(p.l)}</small></span><span class="ac-rp"><small class="num">Regular ${fmt(p.r)}</small><b class="num">${fmt(p.h)}</b></span><button class="ac-add" type="button" data-add="${p.s}">${I('plus', 18)}Agregar</button><button class="ac-unfav" type="button" aria-pressed="true" aria-label="Guardar ${esc(p.n)} en favoritos" data-like="${p.s}">${I('heart')}</button></div>`;
+}
+const favCount = n => n ? plural(n, 'producto guardado', 'productos guardados') : 'Ningún producto guardado';
+function acFavoritos() {
+  const list = [...S.likes];
+  return `${acHead('Favoritos', 'Los productos que guardaste con el corazón, listos para pedirlos.')}
+    ${list.length ? `<section class="ac-panel" aria-labelledby="acFvT"><div class="ac-ph"><h2 class="ac-h2 sm" id="acFvT">${favCount(list.length)}</h2><button class="btn btn-sm" type="button" data-addall>${I('cart', 16)}Agregar todo al carrito</button></div><div id="acFavList">${list.map(favRow).join('')}</div></section>
+      <p class="ac-note">${I('heart', 16)}También los encuentras en el corazón del menú, desde cualquier página.</p>`
+    : `<div class="ac-panel ac-empty">${pic('p_azul_asoma', '', '')}<b class="ac-h3">Aún no tienes favoritos</b><p>Toca el corazón de cualquier producto para guardarlo aquí y encontrarlo rápido.</p><a class="btn btn-sm" href="#catalogo" data-filter="todos">Ir al catálogo</a></div>`}`;
+}
+/* mi cuenta: métodos de pago */
+function ccArt(c, i) { return `<div class="cc cc-${i % 2 ? 'sa' : 'tq'}" aria-hidden="true"><i class="cc-chip"></i><b class="cc-brand">${esc(c.brand)}</b><span class="cc-num num">•••• ${esc(c.last4)}</span><span class="cc-ft"><span>${esc(c.name || who())}</span><span class="num">${esc(c.exp)}</span></span></div>`; }
+function payCard(c, i) {
+  const subs = AC.subs.filter(x => x.st === 'on' && subCardOf(x) === c), soon = expSoon(c.exp), only = AC.cards.length === 1;
+  return `<article class="ac-panel ac-pay${c.def ? ' def' : ''}" aria-labelledby="pc${c.id}">${ccArt(c, i)}
+    <div class="ac-payd"><div class="ac-dh"><h2 class="ac-h3" id="pc${c.id}">${esc(c.brand)}${c.kind ? ' ' + esc(c.kind) : ''}</h2>${c.def ? '<span class="ac-chip">Predeterminada</span>' : ''}${soon ? `<span class="ac-chip sa">${I('clock', 15)}Vence pronto</span>` : ''}</div>
+      <dl class="ac-paydl"><div><dt>Terminación</dt><dd class="num">${esc(c.last4)}</dd></div><div><dt>Vencimiento</dt><dd class="num">${esc(c.exp)}</dd></div><div><dt>Titular</dt><dd>${esc(c.name || who())}</dd></div></dl>
+      ${subs.length ? `<small class="ac-payuse">${I('repeat', 14)}<span>Paga tu compra programada de ${esc(subs.map(x => P(x.s).n).join(' y '))}</span></small>` : soon ? `<small class="ac-payuse warn">${I('clock', 14)}<span>Cuando te llegue la nueva, agrégala aquí para no frenar tus pagos.</span></small>` : ''}</div>
+    <div class="ac-paya">${c.def && !only ? '<span class="ac-dnote">Se usa primero al pagar</span>' : ''}${c.def ? '' : `<button class="link" type="button" data-defcard="${c.id}">Usar como predeterminada</button>`}${!c.def || only ? `<button class="link ac-del" type="button" data-delcard="${c.id}">Eliminar<span class="sr"> ${esc(cardName(c))}</span></button>` : ''}</div></article>`;
+}
+function acPagos() {
+  return `${acHead('Métodos de pago', 'Guarda tus tarjetas para pagar más rápido y para tus compras programadas.')}
+    <div class="ac-pays" id="acPays">${AC.cards.map(payCard).join('')}<button class="ac-adddir" type="button" data-addcard aria-expanded="false" aria-controls="acCardForm">${I('plus', 26)}<b>Agregar tarjeta</b><span>Crédito o débito Visa, Mastercard o American Express</span></button></div>
+    <form class="ac-panel ac-form ac-ccform" id="acCardForm" hidden novalidate><h2 class="ac-h3">Nueva tarjeta</h2>
+      <p class="ac-proto">${I('warn', 16)}<span>Esto es un prototipo: no escribas una tarjeta real. Prueba con 4242 4242 4242 4242.</span></p>
+      <div class="ac-grid2">
+        <div class="field ac-span"><label for="cN">Número de tarjeta</label><span class="cc-in"><input class="input num" id="cN" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" aria-describedby="cNb cNe"><span class="cc-tag" id="cNb" aria-live="polite"></span></span><span class="err" id="cNe"></span></div>
+        <div class="field ac-span"><label for="cH">Nombre como aparece en la tarjeta</label><input class="input" id="cH" autocomplete="cc-name" autocapitalize="words"><span class="err" id="cHe"></span></div>
+        <div class="field"><label for="cE">Vencimiento</label><input class="input num" id="cE" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" aria-describedby="cEe"><span class="err" id="cEe"></span></div>
+        <div class="field"><label for="cC">Código de seguridad</label><input class="input num" id="cC" inputmode="numeric" autocomplete="cc-csc" maxlength="4" aria-describedby="cCh cCe"><span class="hint" id="cCh">3 dígitos al reverso. En American Express son 4 al frente.</span><span class="err" id="cCe"></span></div>
+      </div>
+      <label class="check"><input type="checkbox" id="cD"${AC.cards.length ? '' : ' checked'}>Usar como predeterminada</label>
+      <div class="ac-fa"><button class="btn" type="submit">${I('lock2', 16)}Guardar tarjeta</button><button class="btn btn-ol" type="button" data-addcard>Cancelar</button></div></form>
+    <section class="ac-panel ac-secure" aria-labelledby="acSecT"><span class="ac-di">${I('shield-check', 20)}</span><div><h2 class="ac-h3" id="acSecT">Así cuidamos tus tarjetas</h2><ul>
+      <li>${PROC} guarda tu tarjeta cifrada y con certificación PCI DSS.</li>
+      <li>En HormoLand solo vemos la marca, la terminación y el vencimiento.</li>
+      <li>El código de seguridad no se guarda: solo sirve para verificar tu tarjeta.</li>
+      <li>Nunca te pediremos los datos de tu tarjeta por WhatsApp, por teléfono ni por correo.</li></ul></div></section>
+    <p class="ac-note">${I('lock2', 16)}Al pagar un pedido también puedes elegir transferencia SPEI.</p>
+    <p class="sample">Tarjetas de ejemplo para mostrar el diseño.</p>`;
+}
+const ACV = { resumen: acResumen, pedidos: acPedidos, programadas: acProgramadas, favoritos: acFavoritos, recetas: acRecetas, recordatorios: acRecordatorios, direcciones: acDirecciones, pagos: acPagos, facturas: acFacturas, datos: acDatos };
 function vCuenta() {
   if (!S.member) return `<div class="wide page"><div class="ac-gate">${pic('ac_gpod', 'ac-gate-art', 'G-POD sostiene una lista con todo en orden')}<div><h1 class="h1">Tu cuenta te espera</h1><p>Crea tu cuenta gratis para pagar el precio HormoLand y ver aquí tu ahorro, tus pedidos, tus recetas y tus facturas.</p>
     <div class="ac-fa"><a class="rg-btn" href="#registro" data-after="mi-cuenta">Crear cuenta gratis ${I('arrow', 20)}</a><a class="btn btn-ol rg-btn2" href="#registro" data-rgmode="login" data-after="mi-cuenta">Iniciar sesión</a></div>
@@ -2913,6 +3281,23 @@ function acTab(k, focus = true) {
   if (scrollY > top + 40 || innerWidth <= 999) scrollTo({ top: Math.max(0, top), behavior: Motion.reduced ? 'auto' : 'smooth' });
   if (focus) setTimeout(() => { const h = $('#acT'); if (h) h.focus({ preventScroll: true }); }, 60);
 }
+/* pinta la pestaña actual sin transición ni scroll y devuelve el foco */
+let DLGFROM = null;
+function acRepaint(sel) { const m = $('#acMain'); if (!m) return; m.innerHTML = ACV[S.atab](); initCuenta(true); const el = sel && $(sel, m); if (el) el.focus({ preventScroll: true }); }
+/* programar una compra desde mi cuenta (pestaña o recordatorio) */
+function subNewSum() {
+  const p = P($('#snS').value), q = +$('#snQ').value, c = defCard(), dd = AC.dirs.find(d => d.def) || AC.dirs[0], ok = $('#snOk');
+  if (ok) ok.disabled = !c;
+  $('#snSum').textContent = !c ? 'Agrega una tarjeta en Métodos de pago para programar tus compras.'
+    : `${fmt(subPrice(p) * q)} por envío, con ${SUBP}% extra de ahorro. El primer envío llega el ${fday(addDays(new Date(), 7))} a ${dd ? dd.n : 'tu dirección'} y se cobra a tu ${cardName(c)} cuando farmacia apruebe tu receta.${AC.subs.some(x => x.s === p.s) ? ' Ya tienes este medicamento programado: lo actualizaremos.' : ''}`;
+}
+function openSubNew(s, every, from) {
+  const dl = $('#acSubN'); if (!dl) return;
+  DLGFROM = from || null;
+  if (s && PR.some(p => p.s === s)) $('#snS').value = s;
+  $('#snE').value = String(SUBD.includes(every) ? every : 30); $('#snQ').value = '1';
+  subNewSum(); dl.showModal();
+}
 function fErr(id, m) { const e = $('#' + id + 'e'), i = $('#' + id); if (e) e.textContent = m; if (i) i.setAttribute('aria-invalid', String(!!m)); return !m; }
 function addRx(file) {
   if (!file) return;
@@ -2937,7 +3322,7 @@ function initCuenta(sub) {
     e.preventDefault(); const s = $('#arS').value, every = +$('#arE').value;
     const ex = AC.rem.find(r => r.s === s);
     if (ex) { Object.assign(ex, { every, on: true, next: fnext(every) }); } else AC.rem.push({ s, every, next: fnext(every), wa: true, mail: false, on: true });
-    $('#acRemList').innerHTML = AC.rem.map((r, i) => remRow(r, i)).join('');
+    $('#acRemList').innerHTML = remList();
     toast(`Te avisaremos cada ${every} días para resurtir ${P(s).n}.`, 'ac_cal', 3000);
   });
   const df = $('#acDirForm');
@@ -2987,7 +3372,52 @@ function initCuenta(sub) {
     if (!ok) return;
     pf.reset(); toast('Cambiamos tu contraseña.', 'ac_gpod', 2400);
   });
+  const sn = $('#acSubNF');
+  if (sn) {
+    ['snS', 'snE', 'snQ'].forEach(id => $('#' + id).addEventListener('change', subNewSum));
+    sn.addEventListener('submit', e => {
+      e.preventDefault(); const c = defCard(); if (!c) return;
+      const s = $('#snS').value, p = P(s), every = +$('#snE').value, q = +$('#snQ').value, di = Math.max(0, AC.dirs.findIndex(d => d.def));
+      const o = { s, q, every, next: addDays(new Date(), 7), card: c.id, dir: di, rx: rxHas(s) ? 'ok' : 'new', st: 'on' };
+      const ex = AC.subs.find(x => x.s === s); if (ex) AC.subs.splice(AC.subs.indexOf(ex), 1); AC.subs.unshift(Object.assign(ex || {}, o));
+      const hadRem = AC.rem.some(r => r.s === s); AC.rem = AC.rem.filter(r => r.s !== s);
+      $('#acSubN').close(); DLGFROM = null;
+      acRepaint(S.atab === 'programadas' ? '' : '#acT');
+      if (S.atab === 'programadas') { const h = $('#sub0'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); h.closest('.ac-sub').scrollIntoView({ behavior: Motion.reduced ? 'auto' : 'smooth', block: 'center' }); } }
+      toast(`Programamos ${p.n} cada ${every} días.${hadRem ? ' Quitamos su recordatorio porque ya llega solo.' : ''}`, 'ac_cal', 3400);
+    });
+  }
+  const cf = $('#acCardForm');
+  if (cf) {
+    const cn = $('#cN'), ce = $('#cE'), cc = $('#cC');
+    cn.addEventListener('input', () => {
+      const n = cn.value.replace(/\D/g, '').slice(0, 19), b = ccBrand(n);
+      cn.value = b === 'American Express' ? [n.slice(0, 4), n.slice(4, 10), n.slice(10, 15)].filter(Boolean).join(' ') : (n.match(/.{1,4}/g) || []).join(' ');
+      $('#cNb').textContent = b;
+    });
+    ce.addEventListener('input', e => { let v = ce.value.replace(/\D/g, '').slice(0, 4); if (v.length > 2 || (v.length === 2 && e.inputType !== 'deleteContentBackward')) v = v.slice(0, 2) + '/' + v.slice(2); ce.value = v; });
+    cc.addEventListener('input', () => { cc.value = cc.value.replace(/\D/g, '').slice(0, 4); });
+    ['cN', 'cH', 'cE', 'cC'].forEach(id => $('#' + id).addEventListener('input', () => { if ($('#' + id).getAttribute('aria-invalid') === 'true') fErr(id, ''); }));
+    cf.addEventListener('submit', e => {
+      e.preventDefault();
+      const n = cn.value.replace(/\D/g, ''), b = ccBrand(n), len = b === 'American Express' ? [15] : b === 'Mastercard' ? [16] : [13, 16, 19];
+      let ok = fErr('cN', !n ? 'Escribe el número de tu tarjeta.' : !b ? 'Aceptamos Visa, Mastercard y American Express.' : !len.includes(n.length) || !luhn(n) ? 'Revisa el número de tu tarjeta.' : AC.cards.some(c => c.brand === b && c.last4 === n.slice(-4)) ? 'Esta tarjeta ya está guardada.' : '');
+      ok = fErr('cH', $('#cH').value.trim().replace(/\s+/g, ' ').length > 2 ? '' : 'Escribe el nombre como aparece en la tarjeta.') && ok;
+      const m = ce.value.match(/^(\d{2})\/(\d{2})$/), valid = m && +m[1] >= 1 && +m[1] <= 12;
+      ok = fErr('cE', !valid ? 'Escribe el vencimiento como MM/AA.' : expEnd(ce.value) < new Date() ? 'Esta tarjeta ya venció.' : '') && ok;
+      ok = fErr('cC', cc.value.length === (b === 'American Express' ? 4 : 3) ? '' : b === 'American Express' ? 'Escribe los 4 dígitos del frente.' : 'Escribe los 3 dígitos del reverso.') && ok;
+      if (!ok) { const x = $('[aria-invalid="true"]', cf); if (x) x.focus(); return; }
+      const def = $('#cD').checked || !AC.cards.length, last4 = n.slice(-4);
+      if (def) AC.cards.forEach(c => { c.def = false; });
+      AC.cards.push({ id: 'c' + Date.now().toString(36), brand: b, kind: '', last4, exp: ce.value, name: $('#cH').value.trim().replace(/\s+/g, ' '), def });
+      cf.reset(); /* el número completo y el código se borran de la página */
+      acTab('pagos', false); toast(`Guardamos tu ${b} terminación ${last4}.`, 'ac_gpod', 2800);
+    });
+  }
 }
+/* tarjetas: marca por los primeros dígitos y suma de verificación (Luhn) */
+const ccBrand = n => /^4/.test(n) ? 'Visa' : /^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720)/.test(n) ? 'Mastercard' : /^3[47]/.test(n) ? 'American Express' : '';
+const luhn = n => { let sum = 0, alt = false; for (let i = n.length - 1; i >= 0; i--) { let d = +n[i]; if (alt) { d *= 2; if (d > 9) d -= 9; } sum += d; alt = !alt; } return sum % 10 === 0; };
 function reorder(id) {
   const o = ORD.find(x => x.id === id); if (!o) return;
   o.items.forEach(([s, q]) => { const l = S.cart.find(x => x.s === s); if (l) l.q += q; else S.cart.push({ s, q }); });
@@ -2999,7 +3429,7 @@ const inViewer = () => !!(window.claude && typeof window.claude.use === 'functio
 const dlNs = () => { if (DLNS !== undefined) return Promise.resolve(DLNS); if (!inViewer()) { DLNS = null; return Promise.resolve(null); } return window.claude.use('downloads').then(d => (DLNS = d || null), () => (DLNS = null)); };
 setTimeout(dlNs, 0);
 async function exportData() {
-  const data = { cuenta: { nombre: who(), correo: mailOf(), whatsapp: waOf() }, direcciones: AC.dirs.map(d => ({ nombre: d.n, calle: d.st, colonia: d.col, cp: d.cp, ciudad: d.city, estado: d.state })), facturacion: { ...AC.fis, rs: rsOf() }, recordatorios: AC.rem.map(r => ({ producto: P(r.s).n, cada_dias: r.every, activo: r.on })), avisos: AC.notif, nota: 'Copia de ejemplo generada por el prototipo de HormoLand.' };
+  const data = { cuenta: { nombre: who(), correo: mailOf(), whatsapp: waOf() }, direcciones: AC.dirs.map(d => ({ nombre: d.n, calle: d.st, colonia: d.col, cp: d.cp, ciudad: d.city, estado: d.state })), facturacion: { ...AC.fis, rs: rsOf() }, recordatorios: AC.rem.map(r => ({ producto: P(r.s).n, cada_dias: r.every, activo: r.on })), compras_programadas: AC.subs.map(x => ({ producto: P(x.s).n, piezas: x.q, cada_dias: x.every, activa: x.st === 'on', proximo_envio: x.st === 'on' ? fday(x.next) : null })), tarjetas: AC.cards.map(c => ({ marca: c.brand, terminacion: c.last4, vence: c.exp, predeterminada: c.def })), favoritos: [...S.likes].map(s => P(s).n), avisos: AC.notif, nota: 'Copia de ejemplo generada por el prototipo de HormoLand.' };
   const text = JSON.stringify(data, null, 2), name = 'mis-datos-hormoland.json';
   const ns = DLNS !== undefined ? DLNS : await dlNs();
   if (ns) {
@@ -3509,8 +3939,23 @@ function initPago() {
     const e = $('#eRx');
     if (!S.rx) { e.textContent = 'Sube la foto o el PDF de tu receta para continuar.'; dz.scrollIntoView({ behavior: Motion.reduced ? 'auto' : 'smooth', block: 'center' }); return; }
     if (!$('#rxOk').checked) { e.textContent = 'Marca la autorización para que farmacia pueda revisar tu receta.'; return; }
-    e.textContent = ''; location.hash = 'seguimiento';
-    setTimeout(() => toast('Recibimos tu receta. Te avisamos por WhatsApp.', 'p_tro_receta', 3200), 300);
+    e.textContent = '';
+    const plan = hasPlan(), es = $('#eSub');
+    if (plan && !$('#subOk').checked) { es.textContent = 'Marca la autorización de cobro de tu compra programada para continuar.'; $('#subOk').focus(); return; }
+    if (es) es.textContent = '';
+    if (plan) subsFromCart();
+    location.hash = 'seguimiento';
+    setTimeout(() => toast(plan ? 'Recibimos tu receta y programamos tu compra. Te avisamos por WhatsApp antes de cada envío.' : 'Recibimos tu receta. Te avisamos por WhatsApp.', 'p_tro_receta', 3600), 300);
+  });
+}
+/* al pagar, lo programado del carrito queda en mi cuenta con la tarjeta elegida */
+function subsFromCart() {
+  const k = $$('[data-pill="pago"]').findIndex(b => b.getAttribute('aria-pressed') === 'true');
+  const c = AC.cards[k] || defCard(), di = Math.max(0, AC.dirs.findIndex(x => x.def));
+  S.cart.filter(l => l.every).forEach(l => {
+    const o = { s: l.s, q: l.q, every: l.every, next: addDays(new Date(), l.every), card: c ? c.id : '', dir: di, rx: 'rev', st: 'on' };
+    const ex = AC.subs.find(x => x.s === l.s); if (ex) AC.subs.splice(AC.subs.indexOf(ex), 1); AC.subs.unshift(Object.assign(ex || {}, o));
+    AC.rem = AC.rem.filter(r => r.s !== l.s);
   });
 }
 let vanD = 0;
@@ -3613,14 +4058,48 @@ function flyToCart(fromImg) {
   g.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * .45}px,${dy * .45 - 90}px) scale(.55) rotate(-8deg)`, opacity: 1, offset: .5 }, { transform: `translate(${dx}px,${dy}px) scale(.12) rotate(6deg)`, opacity: .5 }],
     { duration: 720, easing: 'cubic-bezier(.45,0,.25,1)' }).onfinish = () => { g.remove(); bumpCart(); };
 }
+const artOf = p => p.g === 'fe' ? 'c_fert' : p.g === 'gh' ? 'p_tro_hola' : 'c_roid';
 function addToCart(s, btn) {
-  const l = S.cart.find(x => x.s === s); if (l) l.q++; else S.cart.push({ s, q: 1 });
+  /* desde la página del producto se respeta la forma de compra elegida */
+  const pdp = btn.dataset.pdp !== undefined && S.member, b = pdp ? boOf(s) : null, every = b && b.mode === 'sub' ? b.every : 0;
+  const l = S.cart.find(x => x.s === s); if (l) { l.q++; if (pdp) l.every = every; } else S.cart.push({ s, q: 1, every });
   const c = btn.closest('.pc'), img = c ? $('.pc-img img', c) : ($('#pdpImg') || $('.line .th img'));
   flyToCart(img); paintChrome();
   const p = P(s);
-  toast(S.member ? `Agregaste ${p.n} a ${fmt(p.h)}` : `Agregaste ${p.n}. Con tu cuenta lo pagas a ${fmt(p.h)}`, p.g === 'fe' ? 'c_fert' : p.g === 'gh' ? 'p_tro_hola' : 'c_roid', 2600);
+  toast(every ? `Agregaste ${p.n} con envío cada ${every} días a ${fmt(subPrice(p))}` : S.member ? `Agregaste ${p.n} a ${fmt(p.h)}` : `Agregaste ${p.n}. Con tu cuenta lo pagas a ${fmt(p.h)}`, artOf(p), 2600);
   if (S.view === 'carrito') show('carrito');
 }
+/* favoritos: corazón en tarjetas, producto, encabezado y mi cuenta */
+function paintFav(bump) {
+  const n = S.likes.size, lab = n ? `Favoritos, ${plural(n, 'producto guardado', 'productos guardados')}` : 'Favoritos, ninguno guardado';
+  [$('#favBtn'), $('#mnavFav')].forEach(b => {
+    if (!b) return; const bd = $('.fbadge', b);
+    bd.textContent = n; bd.hidden = !n; b.classList.toggle('has', n > 0); b.setAttribute('aria-label', lab);
+    if (b.id === 'favBtn') b.classList.toggle('on', S.view === 'favoritos');
+    if (bump && !Motion.reduced && b.offsetParent) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+  });
+}
+function toggleLike(s, btn) {
+  const on = !S.likes.has(s), p = P(s);
+  on ? S.likes.add(s) : S.likes.delete(s); persist();
+  $$(`[data-like="${s}"]`).forEach(x => { if (x.classList.contains('pdp-fav')) { x.classList.toggle('on', on); $('span', x).textContent = on ? 'Guardado en favoritos' : 'Guardar en favoritos'; } else x.setAttribute('aria-pressed', String(on)); });
+  /* en las listas de favoritos el producto se queda atenuado hasta salir, por si fue un toque por error */
+  $$(`.fav-grid [data-like="${s}"], #acFavList [data-like="${s}"]`).forEach(x => { const r = x.closest('.pc, .ac-fav'); if (r) r.classList.toggle('gone', !on); });
+  const lead = $('#favLead'); if (lead) lead.textContent = favLead(S.likes.size);
+  const ft = $('#acFvT'); if (ft) ft.textContent = favCount(S.likes.size);
+  paintFav(true);
+  if (on && btn) Burst.fromEl(btn, { count: 12, power: 80 });
+  if (on && !S.member && !S.favTip) { S.favTip = true; toast(`Guardaste ${p.n} en tus favoritos. Se guardan en este dispositivo; con tu cuenta los ves en cualquier lugar.`, artOf(p), 3600); }
+  else toast(on ? `Guardaste ${p.n} en tus favoritos` : `Quitaste ${p.n} de tus favoritos`, artOf(p), 2200);
+}
+function addAllFavs() {
+  const add = [...S.likes].filter(s => !S.cart.some(l => l.s === s));
+  add.forEach(s => S.cart.push({ s, q: 1 }));
+  paintChrome(); bumpCart();
+  toast(add.length ? `Agregamos ${plural(add.length, 'favorito', 'favoritos')} a tu carrito` : S.likes.size ? 'Tus favoritos ya están en tu carrito' : 'Guarda un favorito para agregarlo', 'p_roid_carro', 2600);
+}
+/* vuelve a pintar la vista sin mover el scroll ni perder el foco */
+function repaint(sel) { const y = scrollY; app.innerHTML = VIEWS[S.view](); paintChrome(); scrollTo(0, y); const el = sel && $(sel); if (el) el.focus({ preventScroll: true }); }
 
 /* ===== marco: encabezado, menú y enrutador ===== */
 const app = $('#app');
@@ -3644,11 +4123,12 @@ function paintChrome() {
   $('#acctW').classList.toggle('on', S.view === 'registro' || S.view === 'mi-cuenta');
   $('#acctMore').hidden = !S.member; if (!S.member) acctMenu(false);
   $('#acctMenu').innerHTML = S.member ? `${ATABS.map(([k, l, ic]) => `<a href="#mi-cuenta" data-atab="${k}">${I(ic, 18)}${l}</a>`).join('')}<a href="#inicio" data-logout>${I('logout', 18)}Cerrar sesión</a>` : '';
+  paintFav();
   paintNav();
 }
-const VIEWS = { inicio: vInicio, catalogo: vCatalogo, producto: vProducto, registro: vRegistro, carrito: vCarrito, pago: vPago, seguimiento: vSeguimiento, 'mi-cuenta': vCuenta, guias: vGuias, guia: vGuia, nosotros: vNosotros, ayuda: vAyuda };
+const VIEWS = { inicio: vInicio, catalogo: vCatalogo, producto: vProducto, registro: vRegistro, carrito: vCarrito, favoritos: vFavoritos, pago: vPago, seguimiento: vSeguimiento, 'mi-cuenta': vCuenta, guias: vGuias, guia: vGuia, nosotros: vNosotros, ayuda: vAyuda };
 const AFTER = { inicio: initHero, catalogo: initCatalogo, ayuda: initAyuda, guias: initGuias, guia: initGuia, registro: initRegistro, pago: initPago, seguimiento: initSeguimiento, 'mi-cuenta': () => initCuenta() };
-const TITLES = { inicio: 'HormoLand', catalogo: 'Catálogo', producto: 'Producto', registro: 'Crear cuenta', carrito: 'Carrito', pago: 'Pago', seguimiento: 'Seguimiento', 'mi-cuenta': 'Mi cuenta', guias: 'Guías', guia: 'Guía', nosotros: 'Nosotros', ayuda: 'Ayuda' };
+const TITLES = { inicio: 'HormoLand', catalogo: 'Catálogo', producto: 'Producto', registro: 'Crear cuenta', carrito: 'Carrito', favoritos: 'Favoritos', pago: 'Pago', seguimiento: 'Seguimiento', 'mi-cuenta': 'Mi cuenta', guias: 'Guías', guia: 'Guía', nosotros: 'Nosotros', ayuda: 'Ayuda' };
 let booted = false;
 function show(view) {
   if (!VIEWS[view]) view = 'inicio';
@@ -3684,11 +4164,20 @@ document.addEventListener('click', e => {
   if (d.inv) { toast(`La descarga de ${d.inv} en ${d.fmt || 'PDF'} se activa al conectar la facturación.`, 'p_tro_receta', 3400); return; }
   if (d.adddir !== undefined) { const f = $('#acDirForm'), b = $('.ac-adddir'); if (!f) return; const open = f.hidden; f.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (open) { f.scrollIntoView({ behavior: Motion.reduced ? 'auto' : 'smooth', block: 'center' }); $('#dN').focus({ preventScroll: true }); } else b.focus(); return; }
   if (d.defdir) { AC.dirs.forEach((x, i) => { x.def = i === +d.defdir; }); acTab('direcciones', false); toast(`Tus pedidos llegarán a ${AC.dirs[+d.defdir].n}.`, 'p_gpod_paq', 2600); return; }
-  if (d.deldir) { const x = AC.dirs.splice(+d.deldir, 1)[0]; acTab('direcciones', false); toast(`Eliminamos la dirección ${x.n}.`, 'p_gpod_paq', 2400); return; }
+  if (d.deldir) { const k = +d.deldir, x = AC.dirs.splice(k, 1)[0], di = Math.max(0, AC.dirs.findIndex(z => z.def)); AC.subs.forEach(z => { if (z.dir === k) z.dir = di; else if (z.dir > k) z.dir--; }); acTab('direcciones', false); toast(`Eliminamos la dirección ${x.n}.`, 'p_gpod_paq', 2400); return; }
+  if (d.addcard !== undefined) { const f = $('#acCardForm'), b = $('.ac-adddir[data-addcard]'); if (!f) return; const open = f.hidden; f.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (open) { f.scrollIntoView({ behavior: Motion.reduced ? 'auto' : 'smooth', block: 'center' }); $('#cN').focus({ preventScroll: true }); } else { f.reset(); $$('.err', f).forEach(x => { x.textContent = ''; }); $$('[aria-invalid]', f).forEach(x => x.removeAttribute('aria-invalid')); $('#cNb').textContent = ''; b.focus(); } return; }
+  if (d.defcard) { AC.cards.forEach(c => { c.def = c.id === d.defcard; }); const c = defCard(); acTab('pagos', false); toast(`Tu ${cardName(c)} ahora es la predeterminada.`, 'ac_gpod', 2600); return; }
+  if (d.delcard) { const c = AC.cards.find(x => x.id === d.delcard); if (!c) return; AC.cards = AC.cards.filter(x => x !== c); if (AC.cards.length && !AC.cards.some(x => x.def)) AC.cards[0].def = true; const dc = defCard(), moved = AC.subs.filter(x => x.card === c.id); moved.forEach(x => { x.card = dc ? dc.id : ''; }); acTab('pagos', false); toast(moved.length && dc ? `Eliminamos tu ${cardName(c)}. Tu compra programada se cobrará a tu ${cardName(dc)}.` : `Eliminamos tu ${cardName(c)}.`, 'ac_gpod', 3400); return; }
+  if (d.subskip) { const x = AC.subs[+d.subskip]; if (!x) return; const old = x.next; x.next = addDays(x.next, x.every); acRepaint(`[data-subskip="${d.subskip}"]`); toast(`Saltamos el envío del ${fday(old)}. El siguiente llega el ${fday(x.next)}.`, 'ac_cal', 3400); return; }
+  if (d.subpause) { const x = AC.subs[+d.subpause]; if (!x) return; x.st = 'off'; acRepaint(`[data-subresume="${d.subpause}"]`); toast(`Pausamos ${P(x.s).n}. No enviaremos ni cobraremos nada hasta que la reanudes.`, 'ac_cal', 3400); return; }
+  if (d.subresume) { const x = AC.subs[+d.subresume]; if (!x) return; x.st = 'on'; const min = addDays(new Date(), SUBN + 1); if (!x.next || x.next < min) x.next = addDays(new Date(), 7); acRepaint(`[data-subpause="${d.subresume}"]`); toast(`Reanudamos ${P(x.s).n}. Tu siguiente envío llega el ${fday(x.next)}.${x.rx === 'new' ? ' Sube tu receta nueva para que salga a tiempo.' : ''}`, 'ac_cal', 3600); return; }
+  if (d.subcancel) { const x = AC.subs[+d.subcancel], dl = $('#acSubX'); if (!x || !dl) return; DLGFROM = t; dl.dataset.i = d.subcancel; $('#acSubXP').textContent = `Ya no enviaremos ni cobraremos ${P(x.s).n}. Puedes volver a programarlo cuando quieras.`; dl.showModal(); return; }
+  if (d.subcancelok !== undefined) { const dl = $('#acSubX'), x = AC.subs[+dl.dataset.i]; dl.close(); if (!x) return; AC.subs.splice(+dl.dataset.i, 1); DLGFROM = null; acRepaint('#acT'); toast(`Cancelamos la compra programada de ${P(x.s).n}.`, 'ac_cal', 3000); return; }
+  if (d.subnew !== undefined) { openSubNew(d.subnew, +d.every || 30, t); return; }
   if (d.fisedit !== undefined) { const f = $('#acFisForm'), dl = $('#acFis'), b = $('.ac-more[data-fisedit]'); if (!f) return; const open = f.hidden; f.hidden = !open; dl.hidden = open; b.setAttribute('aria-expanded', String(open)); if (open) $('#fR').focus(); else b.focus(); return; }
   if (d.export !== undefined) { exportData(); return; }
-  if (d.delacct !== undefined) { const dl = $('#acDel'); if (dl && dl.showModal) dl.showModal(); return; }
-  if (d.dlgclose !== undefined) { const dl = t.closest('dialog'); if (dl) dl.close(); const b = $('[data-delacct]'); if (b) b.focus(); return; }
+  if (d.delacct !== undefined) { const dl = $('#acDel'); DLGFROM = t; if (dl && dl.showModal) dl.showModal(); return; }
+  if (d.dlgclose !== undefined) { const dl = t.closest('dialog'); if (dl) dl.close(); const b = DLGFROM && DLGFROM.isConnected ? DLGFROM : $('[data-delacct]'); DLGFROM = null; if (b) b.focus(); return; }
   if (d.delok !== undefined) { const dl = t.closest('dialog'); if (dl) dl.close(); S.member = false; S.full = ''; S.email = ''; S.wa = ''; S.name = 'Ana'; S.atab = 'resumen'; persist(); location.hash = 'inicio'; setTimeout(() => toast('Eliminamos tu cuenta de prueba.', 'p_tro_hola', 2800), 350); return; }
   if (d.gcat) { GSTEP.cat = d.gcat; renderGuGrid(); return; }
   if (d.gcatgo) { GSTEP.cat = d.gcatgo; location.hash = 'guias'; return; }
@@ -3699,17 +4188,18 @@ document.addEventListener('click', e => {
   if (d.sgslot !== undefined) { const f = $('#sgSlotForm'); if (!f) return; const open = f.hidden; f.hidden = !open; t.setAttribute('aria-expanded', String(open)); if (open) { const r = $('input[name=sgslot]:checked', f) || $('input[name=sgslot]', f); r.focus(); } return; }
   if (d.sgfold !== undefined) { sgFold(t); return; }
   if (d.sgaddr !== undefined) { if (S.member) { S.atab = 'direcciones'; location.hash = 'mi-cuenta'; } else toast('Para cambiar la dirección, escríbenos por WhatsApp con tu número de pedido HL-10482.', 'a_roid', 3600); return; }
-  if (d.demo !== undefined) { S.member = true; S.name = 'Ana'; S.full = 'Ana López'; S.atab = 'resumen'; persist(); paintChrome(); show('mi-cuenta'); return; }
+  if (d.demo !== undefined) { S.member = true; S.name = 'Ana'; S.full = 'Ana López'; S.atab = 'resumen'; if (!S.likes.size) S.likes = likeOk(LIKE0); persist(); paintChrome(); show('mi-cuenta'); return; }
   if (d.line !== undefined) { speak(t, d.line); hop(t); return; }
   if (d.go) { S.cur = d.go; const im = t.closest('.pc') && $('.pc-img img', t.closest('.pc')); if (im && S.view !== 'producto') im.style.viewTransitionName = 'ph'; if (location.hash === '#producto') { e.preventDefault(); show('producto'); } return; }
   if (d.filter) { S.filter = d.filter; S.q = ''; S.labs.clear(); S.specs = new Set(d.filter === 'todos' ? [] : [d.filter]); if (location.hash === '#catalogo') { e.preventDefault(); show('catalogo'); } return; }
   if (d.add) { addToCart(d.add, t); return; }
-  if (d.like) { const on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', String(on)); on ? S.likes.add(d.like) : S.likes.delete(d.like); if (on) Burst.fromEl(t, { count: 12, power: 80 }); return; }
+  if (d.like) { toggleLike(d.like, t); return; }
+  if (d.addall !== undefined) { addAllFavs(); return; }
   if (d.tab) { S.specs = new Set(d.tab === 'todos' ? [] : [d.tab]); renderGrid(); return; }
   if (d.topic) { S.faqT = S.faqT === d.topic ? '' : d.topic; S.faqAll = false; renderFaq(true); return; }
   if (d.copy) { copyText(d.copy); return; }
   if (d.clear !== undefined) { S.q = ''; S.filter = 'todos'; S.specs.clear(); S.labs.clear(); const q = $('#catQ'); if (q) q.value = ''; renderGrid(); return; }
-  if (d.var) { S.cur = d.var; show('producto'); return; }
+  if (d.var) { const b = S.bo && S.bo[S.cur]; if (b && !S.cart.some(l => l.s === d.var)) S.bo[d.var] = { ...b }; S.cur = d.var; show('producto'); return; }
   if (d.inc || d.dec) { const l = S.cart.find(x => x.s === (d.inc || d.dec)); if (l) { l.q = clamp(l.q + (d.inc ? 1 : -1), 1, 20); show('carrito'); } return; }
   if (d.rm) { const p = P(d.rm); S.cart = S.cart.filter(x => x.s !== d.rm); toast(`Quitaste ${p.n} del carrito`, 'p_roid_carro', 2200); show('carrito'); return; }
   if (d.pill) { $$(`[data-pill="${d.pill}"]`).forEach(b => b.setAttribute('aria-pressed', String(b === t))); return; }
@@ -3726,6 +4216,21 @@ document.addEventListener('change', e => {
   if (t.dataset.gchk !== undefined) { const set = GSTEP.chk[GSTEP.id] || (GSTEP.chk[GSTEP.id] = new Set()); t.checked ? set.add(+t.dataset.gchk) : set.delete(+t.dataset.gchk); const all = $$('[data-gchk]'); if (all.length && all.every(x => x.checked)) { Burst.fromEl(t.closest('li'), { count: 14, power: 90 }); toast('¡Lista completa!', 'p_gpod_paq', 2000); } }
   if (t.dataset.prep !== undefined) { t.checked ? SGS.prep.add(+t.dataset.prep) : SGS.prep.delete(+t.dataset.prep); const n = SGS.prep.size, tx = $('#sgPrepTx'); if (tx) tx.textContent = n === 3 ? '¡Todo listo para recibirlo!' : `${n} de 3 listos`; if (n === 3) { Burst.fromEl(t.closest('li'), { count: 14, power: 90 }); hop($('.sg-prep-art')); } }
   if (t.dataset.notif) { AC.notif[t.dataset.notif] = t.checked; toast(t.checked ? 'Activamos este aviso.' : 'Desactivamos este aviso.', 'ac_gpod', 1800); }
+  if (t.id === 'subOk' && t.checked) { const es = $('#eSub'); if (es) es.textContent = ''; }
+  if (t.name === 'bo') { boOf(S.cur).mode = t.value; paintBo(); }
+  if (t.id === 'boEvery') { boOf(S.cur).every = +t.value; paintBo(); }
+  if (t.dataset.plan !== undefined) {
+    const l = S.cart.find(x => x.s === t.dataset.plan); if (!l) return; const p = P(l.s);
+    l.every = +t.value; if (S.bo) delete S.bo[l.s];
+    repaint(`[data-plan="${l.s}"]`);
+    toast(l.every ? `${p.n} llegará solo cada ${l.every} días, con ${SUBP}% extra de ahorro` : `${p.n} ahora es compra única`, 'p_roid_carro', 2600);
+  }
+  if (t.dataset.subk) {
+    const i = +t.dataset.sub, x = AC.subs[i], k = t.dataset.subk; if (!x) return; const p = P(x.s);
+    x[k] = k === 'card' ? t.value : +t.value;
+    acRepaint(`#sb${k}${i}`);
+    toast(k === 'every' ? `Ahora ${p.n} llega cada ${x.every} días.` : k === 'q' ? `Ahora recibes ${plural(x.q, 'pieza', 'piezas')} de ${p.n} por envío.` : k === 'card' ? `Los envíos de ${p.n} se cobrarán a tu ${cardName(subCardOf(x))}.` : `Los envíos de ${p.n} llegarán a ${AC.dirs[x.dir].n}.`, 'ac_cal', 2800);
+  }
 });
 $('#acctW').addEventListener('focusout', e => { if (!e.currentTarget.contains(e.relatedTarget)) { const m = $('#acctMenu'); if (m && !m.hidden && e.relatedTarget) acctMenu(false); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = $('#acctMenu'); if (m && !m.hidden) { acctMenu(false); $('#acctMore').focus(); } } });
